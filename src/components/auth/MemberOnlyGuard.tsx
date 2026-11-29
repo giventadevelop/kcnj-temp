@@ -1,4 +1,5 @@
 'use client';
+import { hasRole } from '@/lib/utils';
 
 import { useEffect, useState } from 'react';
 import { useUser } from '@clerk/nextjs';
@@ -32,7 +33,7 @@ export default function MemberOnlyGuard({ children, event, fallback }: MemberOnl
         const response = await fetch(`/api/proxy/user-profiles/by-user/${user.id}`);
         if (response.ok) {
           const profile = await response.json();
-          const isActiveMember = profile?.userStatus === 'ACTIVE' && profile?.userRole === 'MEMBER';
+          const isActiveMember = profile?.userStatus === 'ACTIVE' && hasRole(profile, 'MEMBER');
           setIsMember(isActiveMember);
         } else {
           // If no profile exists, user is not a member

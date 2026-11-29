@@ -1,6 +1,6 @@
 import { fetchWithJwtRetry } from '@/lib/proxyHandler';
 import { getApiBaseUrl, getTenantId } from '@/lib/env';
-import { isAdminRole } from '@/lib/utils';
+import { profileHasAdminRole } from '@/lib/utils';
 import type { UserProfileDTO } from '@/types';
 
 function parseProfileFromListResponse(data: unknown): UserProfileDTO | null {
@@ -115,7 +115,7 @@ export async function resolveTenantAdminStatus(
 
     const userRole = profile?.userRole ?? null;
     return {
-      isAdmin: isAdminRole(userRole),
+      isAdmin: profileHasAdminRole(profile),
       userRole,
       tenantId,
     };

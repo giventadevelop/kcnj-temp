@@ -4,7 +4,7 @@ import { headers } from 'next/headers';
 import { auth, currentUser } from '@clerk/nextjs/server';
 import { fetchAdminProfileServer } from './manage-usage/ApiServerActions';
 import { bootstrapUserProfile } from '@/components/ProfileBootstrapperApiServerActions';
-import { isAdminRole } from '@/lib/utils';
+import { profileHasAdminRole } from '@/lib/utils';
 import { canAccessGasStationAdminModule } from '@/lib/gasStationAccess';
 
 const CLERK_KEY = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ?? process.env.AMPLIFY_NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ?? '';
@@ -89,7 +89,7 @@ export default async function AdminLayout({
     // Check if user has ADMIN/SUPER_ADMIN or gas-station module role on gas-station routes
     const pathname = headersList.get('x-pathname') || '';
     const isGasStationRoute = pathname.startsWith('/admin/gas-station');
-    const isAdmin = isAdminRole(userProfile?.userRole);
+    const isAdmin = profileHasAdminRole(userProfile);
     const isGasStaff =
       isGasStationRoute && canAccessGasStationAdminModule(userProfile?.userRole);
 

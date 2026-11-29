@@ -3,7 +3,7 @@
 import { useAuth, useClerk, useUser } from '@clerk/nextjs';
 import { useCallback, useEffect, useState } from 'react';
 import { isPrimaryHostname, isSatelliteHostname } from '@/lib/clerkSatellite';
-import { isAdminRole } from '@/lib/utils';
+import { profileHasAdminRole } from '@/lib/utils';
 
 type UseHeaderAuthOptions = {
   isTenantAdmin?: boolean;
@@ -96,7 +96,7 @@ export function useHeaderAuth({ isTenantAdmin, logPrefix = '[HeaderAuth]' }: Use
           } else if (data && typeof data === 'object' && 'userId' in data) {
             profile = data;
           }
-          const adminResult = profile ? isAdminRole(profile.userRole) : isTenantAdmin === true;
+          const adminResult = profile ? profileHasAdminRole(profile) : isTenantAdmin === true;
           if (!cancelled) setIsAdmin(adminResult);
         } else {
           if (attempt < 2) {

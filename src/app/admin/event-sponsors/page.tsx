@@ -1,4 +1,5 @@
 'use client';
+import { hasRole } from '@/lib/utils';
 
 import React, { useState, useEffect } from 'react';
 import { FaPlus, FaSearch, FaEdit, FaTrash, FaFilter, FaChevronLeft, FaChevronRight } from 'react-icons/fa';
@@ -90,7 +91,7 @@ export default function EventSponsorsPage() {
     if (!userId) return;
     try {
       const profile = await fetchAdminProfileServer(userId);
-      setIsAdmin(profile?.userRole === 'ADMIN');
+      setIsAdmin(hasRole(profile, 'ADMIN'));
     } catch (err) {
       console.error('Failed to fetch user profile:', err);
       setIsAdmin(false);

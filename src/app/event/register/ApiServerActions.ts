@@ -1,3 +1,4 @@
+import { hasRole } from '@/lib/utils';
 import { fetchWithJwtRetry } from '@/lib/proxyHandler';
 import { getAppUrl, getApiBaseUrl } from '@/lib/env';
 import type { EventAttendeeDTO, EventAttendeeGuestDTO, UserProfileDTO } from '@/types';
@@ -65,7 +66,7 @@ export async function lookupUserProfileByClerkId(clerkUserId: string): Promise<U
 export async function checkMemberStatus(clerkUserId: string): Promise<boolean> {
   try {
     const profile = await lookupUserProfileByClerkId(clerkUserId);
-    return profile?.userStatus === 'ACTIVE' && profile?.userRole === 'MEMBER';
+    return profile?.userStatus === 'ACTIVE' && hasRole(profile, 'MEMBER');
   } catch (error) {
     console.error('Error checking member status:', error);
     return false;
