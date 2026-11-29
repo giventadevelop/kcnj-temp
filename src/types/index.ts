@@ -45,6 +45,8 @@ export interface UserProfileDTO {
   isEmailSubscriptionTokenUsed?: boolean;
   userStatus?: string; // varchar(50)
   userRole?: string;   // varchar(50)
+  /** Every role of the profile, primary first (user_profile_access_role). */
+  userRoles?: string[];
   reviewedByAdminAt?: string; // ISO date string (date)
   reviewedByAdminId?: number; // int8, references admin user id
   createdAt: string;

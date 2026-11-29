@@ -18,7 +18,7 @@ import { headers } from "next/headers";
 import { auth, currentUser } from "@clerk/nextjs/server";
 import { getAppUrl, getTenantId, getApiBaseUrl, getAppUrlFromRequestHeaders } from "@/lib/env";
 import { fetchWithJwtRetry } from "@/lib/proxyHandler";
-import { isAdminRole } from "@/lib/utils";
+import { profileHasAdminRole } from "@/lib/utils";
 import { resolveIsTenantAdmin } from "@/lib/resolveTenantAdminStatus";
 import { getAuthPrimaryHost, getClerkSatelliteHost, isSatelliteHostname } from "@/lib/clerkSatellite";
 import { buildClerkProfileInsert, decideClerkProfileIdentity } from "@/lib/clerkProfileIdentity";
@@ -236,7 +236,7 @@ export default async function RootLayout({
 
                   if (identity.action === 'use') {
                     const owned = emailRows.find((row: { userId?: string; clerkUserId?: string }) => row?.userId === userId || row?.clerkUserId === userId);
-                    isTenantAdmin = isAdminRole(owned?.userRole);
+                    isTenantAdmin = profileHasAdminRole(owned);
                   } else if (identity.action === 'insert') {
                     debugLog('[Layout] Inserting a profile row for this Clerk user id');
                     const payload = buildClerkProfileInsert({
@@ -255,7 +255,7 @@ export default async function RootLayout({
                     });
                     if (createRes.ok) {
                       const created = await createRes.json().catch(() => null);
-                      isTenantAdmin = isAdminRole(created?.userRole ?? payload.userRole);
+                      isTenantAdmin = profileHasAdminRole(created ?? payload);
                     } else {
                       console.error('[Layout] Failed to insert Clerk profile:', createRes.status);
                     }
@@ -334,11 +334,11 @@ export default async function RootLayout({
                         tenantId: updated?.tenantId,
                         rawProfile: JSON.stringify(updated, null, 2)
                       });
-                      isTenantAdmin = isAdminRole(updated?.userRole);
+                      isTenantAdmin = profileHasAdminRole(updated);
                       debugLog('[Layout] ✅ Successfully updated userId. Admin status:', {
                         isTenantAdmin,
                         userRole: updated?.userRole,
-                        roleMatch: isAdminRole(updated?.userRole),
+                        roleMatch: profileHasAdminRole(updated),
                         roleType: typeof updated?.userRole,
                         roleValue: JSON.stringify(updated?.userRole)
                       });
@@ -395,11 +395,11 @@ export default async function RootLayout({
               tenantId: p?.tenantId,
               rawProfile: JSON.stringify(p, null, 2)
             });
-            isTenantAdmin = isAdminRole(p?.userRole);
+            isTenantAdmin = profileHasAdminRole(p);
             debugLog('[Layout] ✅ Found existing profile. Admin status:', {
               isTenantAdmin,
               userRole: p?.userRole,
-              roleMatch: isAdminRole(p?.userRole),
+              roleMatch: profileHasAdminRole(p),
               roleType: typeof p?.userRole,
               roleValue: JSON.stringify(p?.userRole)
             });

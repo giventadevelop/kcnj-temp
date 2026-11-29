@@ -1,4 +1,5 @@
 'use server';
+import { rolesOfProfile } from '@/lib/utils';
 
 import { auth } from '@clerk/nextjs/server';
 import { fetchWithJwtRetry } from '@/lib/proxyHandler';
@@ -139,7 +140,13 @@ export async function replaceGasStationAssignmentsForUserServer(
 export async function resolveGasStationAccessForProfile(
   profile: UserProfileDTO | null
 ): Promise<GasStationAccessContext> {
-  const userRole = profile?.userRole ?? null;
+  // A profile may hold several roles; use the one that gives the widest gas station access.
+  const roles = rolesOfProfile(profile);
+  const userRole =
+    roles.find((role) => getGasStationAccessScope(role) === 'ALL') ??
+    roles.find((role) => canAccessGasStationAdminModule(role)) ??
+    profile?.userRole ??
+    null;
   const scope = getGasStationAccessScope(userRole);
   const canAccessModule = canAccessGasStationAdminModule(userRole);
 
