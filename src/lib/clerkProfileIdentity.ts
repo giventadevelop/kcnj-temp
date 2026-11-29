@@ -1,3 +1,4 @@
+import { clerkEnvironmentField } from '@/lib/clerkEnvironment';
 /**
  * Dev Clerk (clerk.dev.adwiiseagent.ai) and production Clerk issue different user ids for one email.
  * The dev database is a copy of production, so a dev sign-in inserts a row and leaves the production user id in place.
@@ -83,5 +84,6 @@ export function buildClerkProfileInsert(input: {
     tenantId: input.tenantId,
     createdAt: now,
     updatedAt: now,
+    ...clerkEnvironmentField(),
   };
 }
