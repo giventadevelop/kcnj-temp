@@ -8,6 +8,8 @@ import type { EventDetailsDTO, EventMediaDTO } from '@/types';
 import { useFilteredEvents } from '@/hooks/useFilteredEvents';
 import { useDeferredFetch } from '@/hooks/usePageReady';
 import { EventStripBannerImage } from '@/components/EventStripBannerImage';
+import { CopyFieldButton } from '@/components/CopyFieldButton';
+import { ShareButton } from '@/components/ShareButton';
 
 interface LiveEventWithMedia {
   event: EventDetailsDTO;

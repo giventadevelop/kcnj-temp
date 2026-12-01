@@ -18,6 +18,8 @@ import { getTenantId } from '@/lib/env';
 import { useDeferredFetch } from '@/hooks/usePageReady';
 import { useSilentListingRefresh } from '@/hooks/useSilentListingRefresh';
 import { getHomepageCacheKey } from '@/lib/homepageCacheKeys';
+import { CopyFieldButton } from '@/components/CopyFieldButton';
+import { ShareButton } from '@/components/ShareButton';
 
 export type UpcomingEventsSectionVariant = 'default' | 'modernist';
 
@@ -62,6 +64,39 @@ function IconDonate() {
   );
 }
 
+function IconCalendar() {
+  return (
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="3" y="5" width="18" height="16" rx="2" strokeWidth={2} />
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 3v4M16 3v4M3 10h18" />
+    </svg>
+  );
+}
+
+function toGoogleCalendarDate(date: string, time: string) {
+  if (!date || !time) return '';
+  const [year, month, day] = date.split('T')[0].split('-');
+  let [hour, minute] = time.split(':');
+  let ampm = '';
+  if (minute && minute.includes(' ')) {
+    [minute, ampm] = minute.split(' ');
+  }
+  let h = parseInt(hour, 10);
+  if (isNaN(h)) h = 0;
+  if (ampm && ampm.toUpperCase() === 'PM' && h !== 12) h += 12;
+  if (ampm && ampm.toUpperCase() === 'AM' && h === 12) h = 0;
+  const min = minute && !isNaN(parseInt(minute, 10)) ? String(parseInt(minute, 10)).padStart(2, '0') : '00';
+  return `${year}${month}${day}T${String(h).padStart(2, '0')}${min}00`;
+}
+
+function googleCalendarLink(event: Pick<EventDetailsDTO, 'title' | 'description' | 'location' | 'startDate' | 'endDate' | 'startTime' | 'endTime'>): string | null {
+  if (!event.startDate || !event.startTime) return null;
+  const start = toGoogleCalendarDate(event.startDate, event.startTime);
+  const end = toGoogleCalendarDate(event.endDate || event.startDate, event.endTime || event.startTime);
+  if (!start || !end) return null;
+  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(event.title || '')}&dates=${start}/${end}&details=${encodeURIComponent(event.description || '')}&location=${encodeURIComponent(event.location || '')}`;
+}
+
 function ModernistUpcomingEventCard({
   event,
   isUpcomingEvents,
@@ -78,6 +113,7 @@ function ModernistUpcomingEventCard({
   const buyTicketsTarget = isUpcomingEvents ? resolveBuyTicketsTarget(event) : null;
   const showDonation =
     isUpcomingEvents && isDonationBasedEvent(event) && !isTicketedFundraiserEvent(event);
+  const calendarLink = isUpcomingEvents ? googleCalendarLink(event) : null;
 
   return (
     <article className="mh-event-card">
@@ -128,6 +164,20 @@ function ModernistUpcomingEventCard({
             <IconDetails />
             See Event Details
           </Link>
+
+          {calendarLink && (
+            <a
+              href={calendarLink}
+              className="mh-btn mh-btn-calendar"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Add to Calendar"
+              aria-label="Add to Calendar"
+            >
+              <IconCalendar />
+              Add to Calendar
+            </a>
+          )}
 
           {showRegister && registerTarget && (
             <Link
@@ -395,7 +445,18 @@ function UpcomingEventGlassCard({
                 <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-green-200">
                   <svg className="h-6 w-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  <span className="text-lg font-semibold inline-flex flex-wrap items-center gap-2">
+                    {event.location}
+                    <CopyFieldButton value={event.location} label="address" className="footer-copy-btn" />
+                    {event.id != null && (
+                      <ShareButton
+                        url={`/events/${event.id}`}
+                        title={event.title || 'Event'}
+                        text={event.title || 'Event'}
+                        className="footer-copy-btn"
+                      />
+                    )}
+                  </span>
                   </svg>
                 </div>
                 <span className="font-semibold text-green-700">See Event Details</span>

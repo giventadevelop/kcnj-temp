@@ -2436,6 +2436,80 @@ body.modernist-home footer.footer-edge-to-edge .footer-contact-icon {
   color: var(--mh-accent, #ec3013) !important;
 }
 
+.footer-contact-first-line,
+.mh-contact-first-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: nowrap;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.footer-contact-first-line > :not(.footer-copy-btn),
+.mh-contact-first-line > :not(.footer-copy-btn) {
+  min-width: 0;
+}
+
+.footer-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0.25rem;
+  margin-left: 0.15rem;
+  border-radius: 0.45rem;
+  border: 1px solid #60a5fa;
+  background: #dbeafe;
+  color: #1d4ed8;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-copy-btn svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.footer-copy-btn:hover,
+.footer-copy-btn:focus-visible {
+  background: #bfdbfe;
+  border-color: #2563eb;
+  color: #1e40af;
+  outline: none;
+}
+
+.footer-copy-btn:focus-visible {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px #3b82f6;
+}
+
+body.modernist-home footer.footer-edge-to-edge .footer-contact-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  width: 100%;
+  flex-wrap: nowrap;
+}
+
+body.modernist-home footer.footer-edge-to-edge .footer-copy-btn,
+body.modernist-home .mh-contact-card .footer-copy-btn {
+  color: var(--mh-accent-700, #b91c1c) !important;
+  background: color-mix(in srgb, var(--mh-accent, #ec3013) 12%, #fff) !important;
+  border-color: color-mix(in srgb, var(--mh-accent, #ec3013) 45%, #fff) !important;
+}
+
+body.modernist-home footer.footer-edge-to-edge .footer-copy-btn:hover,
+body.modernist-home footer.footer-edge-to-edge .footer-copy-btn:focus-visible,
+body.modernist-home .mh-contact-card .footer-copy-btn:hover,
+body.modernist-home .mh-contact-card .footer-copy-btn:focus-visible {
+  color: #fff !important;
+  background: var(--mh-accent, #ec3013) !important;
+  border-color: var(--mh-accent, #ec3013) !important;
+}
+
 body.modernist-home footer.footer-edge-to-edge .footer-heading {
   letter-spacing: 0.04em;
   text-transform: none;
@@ -3534,6 +3608,37 @@ body.modernist-home .mh-event-icon-btn--maps {
 body.modernist-home .mh-event-icon-btn--maps:hover {
   filter: brightness(1.08);
   transform: scale(1.05);
+}
+
+body.modernist-home .mh-event-icon-btn--share {
+  color: #fff;
+  background: #7c3aed;
+  border-color: #6d28d9;
+  width: auto;
+  min-width: 48px;
+  height: 48px;
+  padding: 0 0.85rem;
+  gap: 0.4rem;
+}
+
+body.modernist-home .mh-event-icon-btn--share:hover {
+  filter: brightness(1.08);
+  transform: scale(1.05);
+}
+
+body.modernist-home .mh-event-icon-btn--share .share-btn-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.footer-copy-btn.share-btn-labeled,
+.share-btn-labeled.footer-copy-btn {
+  width: auto;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  padding: 0.25rem 0.55rem;
+  gap: 0.3rem;
 }
 
 body.modernist-home .mh-events-pagination {

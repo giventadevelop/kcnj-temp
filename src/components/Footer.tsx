@@ -10,6 +10,7 @@ import GoogleAdSenseRegion from "@/components/ads/GoogleAdSenseRegion";
 import AdSenseConsentBanner from "@/components/ads/AdSenseConsentBanner";
 import { SocialIconLink } from "@/components/social/SocialIconLink";
 import { scrollToHomepageHash } from "@/lib/homepageHashScroll";
+import { CopyFieldButton } from "@/components/CopyFieldButton";
 
 // Back-to-top button component with comprehensive styling
 const BackToTopButton = () => {
@@ -75,6 +76,7 @@ const Footer = () => {
     rawEmail.toLowerCase() === 'contactus@kcnj.org' ? 'keralacenternj@gmail.com' : rawEmail;
   const contactPhone = settings?.phoneNumber?.trim() || '';
   const footerDescription = organizationIdentity.description?.trim() || '';
+  const addressCopyText = 'KCNJ, Kerala Center of New Jersey, New Jersey, USA';
 
   const handleHomeHashClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -190,38 +192,45 @@ const Footer = () => {
               </h6>
 
               <div className="space-y-3.5 md:space-y-4">
-                <div className="flex items-start gap-3">
+                <div className="footer-contact-row flex items-start gap-3">
                   <MapPin size={18} className="footer-contact-icon text-blue-400 mt-0.5 flex-shrink-0" strokeWidth={2} />
-                  <p className="footer-address text-gray-400 font-inter text-sm leading-relaxed text-left">
-                    <span className="block font-medium text-gray-300">KCNJ</span>
-                    <span className="block">
-                      Kerala Center of New Jersey
+                  <div className="footer-address text-gray-400 font-inter text-sm leading-relaxed text-left min-w-0 flex-1">
+                    <span className="footer-contact-first-line">
+                      <span className="font-medium text-gray-300">KCNJ</span>
+                      <CopyFieldButton value={addressCopyText} label="address" />
                     </span>
+                    <span className="block">Kerala Center of New Jersey</span>
                     <span className="block mt-1">New Jersey, USA</span>
-                  </p>
+                  </div>
                 </div>
 
                 {contactPhone && (
-                  <div className="flex items-center gap-3">
+                  <div className="footer-contact-row flex items-center gap-3">
                     <Phone size={18} className="footer-contact-icon text-blue-400 flex-shrink-0" strokeWidth={2} />
-                    <a
-                      href={`tel:${contactPhone.replace(/\s/g, '')}`}
-                      className="text-gray-300 hover:text-white font-inter text-sm transition-colors duration-300 focus:outline-none focus:text-white"
-                    >
-                      {contactPhone}
-                    </a>
+                    <span className="footer-contact-first-line min-w-0 flex-1">
+                      <a
+                        href={`tel:${contactPhone.replace(/\s/g, '')}`}
+                        className="text-gray-300 hover:text-white font-inter text-sm transition-colors duration-300 focus:outline-none focus:text-white"
+                      >
+                        {contactPhone}
+                      </a>
+                      <CopyFieldButton value={contactPhone} label="phone number" />
+                    </span>
                   </div>
                 )}
 
                 {contactEmail && (
-                  <div className="flex items-center gap-3 min-w-0">
+                  <div className="footer-contact-row flex items-center gap-3 min-w-0">
                     <Mail size={18} className="footer-contact-icon text-blue-400 flex-shrink-0" strokeWidth={2} />
-                    <a
-                      href={`mailto:${contactEmail}`}
-                      className="text-blue-400 hover:text-blue-300 font-inter text-sm transition-colors duration-300 focus:outline-none focus:text-blue-300 break-all"
-                    >
-                      {contactEmail}
-                    </a>
+                    <span className="footer-contact-first-line min-w-0 flex-1">
+                      <a
+                        href={`mailto:${contactEmail}`}
+                        className="text-blue-400 hover:text-blue-300 font-inter text-sm transition-colors duration-300 focus:outline-none focus:text-blue-300 break-all"
+                      >
+                        {contactEmail}
+                      </a>
+                      <CopyFieldButton value={contactEmail} label="email address" />
+                    </span>
                   </div>
                 )}
               </div>

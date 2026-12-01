@@ -4,6 +4,7 @@ import {
   fetchTenantOrganizationForProfilePagesServer,
 } from '@/lib/profileSiteServer';
 import { ProfileContactPageClient } from '@/components/profile/ProfileContactPageClient';
+import { ContactOrgFacts } from '@/components/contact/ContactOrgFacts';
 
 export const dynamic = 'force-dynamic';
 
@@ -44,24 +45,7 @@ export default async function ProfileContactPage() {
           general questions.
         </p>
 
-        <div className="mb-8 p-4 bg-muted/50 rounded-xl border border-border/30 space-y-2">
-          <p className="font-caption text-xs uppercase tracking-wide text-primary mb-1">Organization</p>
-          <p className="font-body text-foreground">{orgName}</p>
-          <p className="font-body text-foreground">New Jersey, USA</p>
-          {address ? <p className="font-body text-foreground">{address}</p> : null}
-          {phone ? (
-            <p className="font-body text-foreground">
-              <a href={`tel:${phone.replace(/\s+/g, '')}`} className="text-primary font-semibold hover:underline">
-                {phone}
-              </a>
-            </p>
-          ) : null}
-          <p className="font-body text-foreground">
-            <a href={`mailto:${email}`} className="text-primary font-semibold hover:underline">
-              {email}
-            </a>
-          </p>
-        </div>
+        <ContactOrgFacts orgName={orgName} address={address} phone={phone} email={email} />
 
         {profile ? <ProfileContactPageClient profile={profile} /> : null}
 

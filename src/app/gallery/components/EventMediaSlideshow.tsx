@@ -10,8 +10,10 @@ import {
   Play,
   Pause,
   Download,
-  Info
+  Info,
+  Share2,
 } from 'lucide-react';
+import { ShareButton } from '@/components/ShareButton';
 import type { EventDetailsDTO, EventMediaDTO } from '@/types';
 
 interface EventMediaSlideshowProps {
@@ -239,6 +241,19 @@ export function EventMediaSlideshow({ event, media, onClose, initialIndex = 0 }:
                   <Download className="w-4 h-4" />
                   <span>Download</span>
                 </a>
+              )}
+
+              {currentMedia.fileUrl && (
+                <ShareButton
+                  url={currentMedia.fileUrl}
+                  title={currentMedia.title || event.title || 'Event photo'}
+                  text={currentMedia.title || event.title || 'Event photo'}
+                  className="flex items-center space-x-2 px-3 py-1 bg-white bg-opacity-20 rounded hover:bg-opacity-30 transition-colors text-white"
+                  label="Share"
+                >
+                  <Share2 className="w-4 h-4" />
+                  <span>Share</span>
+                </ShareButton>
               )}
             </div>
 
