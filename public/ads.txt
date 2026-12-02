@@ -1,4 +1,4 @@
-# Model A — Shared Publisher ID (giventa.com / Google AdSense owner account).
+# Model A - Shared Publisher ID (giventa.com / Google AdSense owner account).
 # Use this line on satellite domains that monetize with the owner's shared ca-pub- ID.
 # Per-tenant Publisher ID (Model B): replace pub-... with the tenant's numeric ID for that domain only.
 # Must be served at https://YOUR-SATELLITE-DOMAIN/ads.txt

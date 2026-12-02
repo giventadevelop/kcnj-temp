@@ -18,6 +18,8 @@ frontend:
         # Default: omit legacy mosc + mosc-old (~500 routes). Override with AMPLIFY_ROUTE_SET=all if needed.
         - export AMPLIFY_ROUTE_SET="${AMPLIFY_ROUTE_SET:-redesign-only}"
         - node scripts/amplify-prepare-build.mjs
+        # Fail the build if ads.txt would not reach AdSense (missing file, wrong publisher line, or Clerk in front of it).
+        - node scripts/check-ads-txt.mjs
         - npm run build
         # Shrink .next under Amplify ~220MB SSR cap (maps, cache, .next/node_modules, @swc/@esbuild binaries).
         - node scripts/prune-amplify-next-artifact.mjs

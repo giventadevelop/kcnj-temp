@@ -194,8 +194,10 @@ export const config = {
     // Clerk middleware to intercept /__clerk/* on this domain. The satellite uses
     // the URL-handshake flow (browser redirects with __clerk_handshake token),
     // not the proxy flow.
+    // .txt is skipped so /ads.txt (and robots.txt) are served straight from public/ with no Clerk
+    // call: a Clerk hiccup or a dropped public-route entry can no longer hide ads.txt from AdSense.
     // Include video/audio (mp4, webm, …) — otherwise Clerk runs on /images/.../*.mp4 and auth.protect() returns 404 HTML instead of the file.
-    '/((?!_next|__clerk|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest|mp4|webm|mov|m4v|ogg|mp3|wav|aac|opus|pdf|map)).*)',
+    '/((?!_next|__clerk|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|txt|csv|docx?|xlsx?|zip|webmanifest|mp4|webm|mov|m4v|ogg|mp3|wav|aac|opus|pdf|map)).*)',
     '/(api|trpc)(.*)',
   ],
 };
