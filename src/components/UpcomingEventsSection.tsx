@@ -447,14 +447,13 @@ function UpcomingEventGlassCard({
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                   <span className="text-lg font-semibold inline-flex flex-wrap items-center gap-2">
                     {event.location}
-                    <CopyFieldButton value={event.location} label="address" className="footer-copy-btn" />
+                    <CopyFieldButton value={event.location} label="address" />
                     {event.id != null && (
                       <ShareButton
                         url={`/events/${event.id}`}
                         title={event.title || 'Event'}
                         text={event.title || 'Event'}
-                        className="footer-copy-btn"
-                      />
+                        />
                     )}
                   </span>
                   </svg>

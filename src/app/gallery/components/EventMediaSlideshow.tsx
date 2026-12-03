@@ -11,7 +11,6 @@ import {
   Pause,
   Download,
   Info,
-  Share2,
 } from 'lucide-react';
 import { ShareButton } from '@/components/ShareButton';
 import type { EventDetailsDTO, EventMediaDTO } from '@/types';
@@ -217,18 +216,17 @@ export function EventMediaSlideshow({ event, media, onClose, initialIndex = 0 }:
 
           {/* Controls */}
           <div className="flex items-center justify-between mt-4">
-            <div className="flex items-center space-x-4">
+            <div className="flex items-center gap-3 flex-wrap">
               {!isVideo && media.length > 1 && (
                 <button
+                  type="button"
                   onClick={togglePlayPause}
-                  className="flex items-center space-x-2 px-3 py-1 bg-white bg-opacity-20 rounded hover:bg-opacity-30 transition-colors"
+                  className="mh-event-icon-btn mh-event-icon-btn--play"
+                  title={isPlaying ? 'Pause' : 'Play'}
+                  aria-label={isPlaying ? 'Pause' : 'Play'}
                 >
-                  {isPlaying ? (
-                    <Pause className="w-4 h-4" />
-                  ) : (
-                    <Play className="w-4 h-4" />
-                  )}
-                  <span>{isPlaying ? 'Pause' : 'Play'}</span>
+                  {isPlaying ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
+                  <span className="share-btn-label">{isPlaying ? 'Pause' : 'Play'}</span>
                 </button>
               )}
 
@@ -236,10 +234,12 @@ export function EventMediaSlideshow({ event, media, onClose, initialIndex = 0 }:
                 <a
                   href={currentMedia.fileUrl}
                   download
-                  className="flex items-center space-x-2 px-3 py-1 bg-white bg-opacity-20 rounded hover:bg-opacity-30 transition-colors"
+                  className="mh-event-icon-btn mh-event-icon-btn--download"
+                  title="Download"
+                  aria-label="Download"
                 >
-                  <Download className="w-4 h-4" />
-                  <span>Download</span>
+                  <Download aria-hidden="true" />
+                  <span className="share-btn-label">Download</span>
                 </a>
               )}
 
@@ -248,12 +248,8 @@ export function EventMediaSlideshow({ event, media, onClose, initialIndex = 0 }:
                   url={currentMedia.fileUrl}
                   title={currentMedia.title || event.title || 'Event photo'}
                   text={currentMedia.title || event.title || 'Event photo'}
-                  className="flex items-center space-x-2 px-3 py-1 bg-white bg-opacity-20 rounded hover:bg-opacity-30 transition-colors text-white"
                   label="Share"
-                >
-                  <Share2 className="w-4 h-4" />
-                  <span>Share</span>
-                </ShareButton>
+                />
               )}
             </div>
 

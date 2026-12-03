@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import SubpageHomeDesignBackground from '@/components/SubpageHomeDesignBackground';
+import PublicPageRibbonHero from '@/components/PublicPageRibbonHero';
 import { fetchProfileFamilyMembersServer } from '@/lib/profileSiteServer';
 import { PROFILE_FAMILY_RELATIONSHIP_LABELS } from '@/types/profileSite';
 
@@ -10,14 +11,9 @@ export default async function FamilyListPage() {
   return (
     <>
       <SubpageHomeDesignBackground />
-      <main className="min-h-screen py-24 px-4 sm:px-6 lg:px-8 bg-background">
+      <PublicPageRibbonHero title="Family" lede="Spouse, children, parents, siblings, and other family." />
+      <main className="min-h-screen pt-10 pb-24 px-4 sm:px-6 lg:px-8 bg-background">
         <div className="max-w-6xl mx-auto">
-          <h1 className="font-heading text-3xl md:text-4xl font-semibold text-foreground mb-3">
-            Family
-          </h1>
-          <p className="font-body text-muted-foreground mb-10 max-w-2xl">
-            Spouse, children, parents, siblings, and other family.
-          </p>
 
           {items.length === 0 ? (
             <p className="font-body text-muted-foreground">No family members listed yet.</p>

@@ -575,8 +575,7 @@ function FeaturedEventsModernist({ items }: { items: FeaturedEventWithMedia[] })
                           url={`/events/${event.id}`}
                           title={event.title || 'Event'}
                           text={event.title || 'Event'}
-                          className="footer-copy-btn"
-                        />
+                          />
                       )}
                     </span>
                   </div>
@@ -726,8 +725,7 @@ function LiveEventsModernist({ items }: { items: FeaturedEventWithMedia[] }) {
                           url={`/events/${event.id}`}
                           title={event.title || 'Event'}
                           text={event.title || 'Event'}
-                          className="footer-copy-btn"
-                        />
+                          />
                       )}
                     </span>
                   </div>

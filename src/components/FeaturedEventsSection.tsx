@@ -244,8 +244,7 @@ const FeaturedEventsSection: React.FC<FeaturedEventsSectionProps> = ({
                                 url={`/events/${featuredEvent.event.id}`}
                                 title={featuredEvent.event.title || 'Event'}
                                 text={featuredEvent.event.title || 'Event'}
-                                className="footer-copy-btn"
-                              />
+                                />
                             )}
                           </span>
                         </div>

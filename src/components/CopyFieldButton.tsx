@@ -5,7 +5,7 @@ import React, { useState } from 'react';
 export function CopyFieldButton({
   value,
   label,
-  className = 'footer-copy-btn',
+  className = 'mh-event-icon-btn mh-event-icon-btn--copy',
 }: {
   value: string;
   label: string;

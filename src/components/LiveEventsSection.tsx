@@ -131,7 +131,21 @@ const LiveEventsSection: React.FC = () => {
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                             </svg>
                           </div>
-                          <span className="text-xs font-medium truncate">{liveEvent.event.location}</span>
+                          <span className="text-xs font-medium truncate inline-flex items-center gap-1 min-w-0">
+                            {liveEvent.event.location}
+                            <CopyFieldButton
+                              value={liveEvent.event.location}
+                              label="address"
+                              className="mh-event-icon-btn mh-event-icon-btn--copy"
+                            />
+                            {liveEvent.event.id != null && (
+                              <ShareButton
+                                url={`/events/${liveEvent.event.id}`}
+                                title={liveEvent.event.title || 'Event'}
+                                text={liveEvent.event.title || 'Event'}
+                              />
+                            )}
+                          </span>
                         </div>
                       )}
                     </div>

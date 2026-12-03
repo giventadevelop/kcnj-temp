@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import SubpageHomeDesignBackground from '@/components/SubpageHomeDesignBackground';
+import PublicPageRibbonHero from '@/components/PublicPageRibbonHero';
 import { fetchProfileAchievementsServer } from '@/lib/profileSiteServer';
 import { formatProfileDate } from '@/lib/profileSitePaths';
 
@@ -10,14 +11,9 @@ export default async function AchievementsListPage() {
   return (
     <>
       <SubpageHomeDesignBackground />
-      <main className="min-h-screen py-24 px-4 sm:px-6 lg:px-8 bg-background">
+      <PublicPageRibbonHero title="Achievements" lede="Awards, honors, speaking, and education milestones." />
+      <main className="min-h-screen pt-10 pb-24 px-4 sm:px-6 lg:px-8 bg-background">
         <div className="max-w-4xl mx-auto">
-          <h1 className="font-heading text-3xl md:text-4xl font-semibold text-foreground mb-3">
-            Achievements
-          </h1>
-          <p className="font-body text-muted-foreground mb-10 max-w-2xl">
-            Awards, honors, speaking, and education milestones.
-          </p>
 
           {items.length === 0 ? (
             <p className="font-body text-muted-foreground">No achievements listed yet.</p>

@@ -4,6 +4,7 @@ import {
   fetchPublishedPublicProfileForPagesServer,
   fetchTenantOrganizationForProfilePagesServer,
 } from '@/lib/profileSiteServer';
+import PublicPageRibbonHero from '@/components/PublicPageRibbonHero';
 
 export const dynamic = 'force-dynamic';
 
@@ -36,10 +37,10 @@ export default async function ProfileAboutPage() {
 
   if (!profile) {
     return (
-      <main className="min-h-screen bg-background pt-28 pb-16">
+      <>
+      <PublicPageRibbonHero ariaLabel="About" kicker="About" title={orgName} />
+      <main className="min-h-screen bg-background pt-10 pb-16">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="font-caption text-sm uppercase tracking-widest text-primary mb-2">About</p>
-          <h1 className="font-heading text-4xl font-semibold text-foreground mb-4">{orgName}</h1>
           <p className="font-body text-lg text-muted-foreground leading-relaxed mb-8">
             Kerala Center of New Jersey (KCNJ) is a community organization based in New Jersey, USA. We host cultural
             events, programs, and gatherings for Malayalee families and friends in the region.
@@ -64,17 +65,20 @@ export default async function ProfileAboutPage() {
           </div>
         </div>
       </main>
+      </>
     );
   }
 
   return (
-    <main className="min-h-screen bg-background pt-28 pb-16">
+    <>
+    <PublicPageRibbonHero
+      ariaLabel="About"
+      kicker="About"
+      title={profile.displayName}
+      lede={profile.headline || undefined}
+    />
+    <main className="min-h-screen bg-background pt-10 pb-16">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <p className="font-caption text-sm uppercase tracking-widest text-primary mb-2">About</p>
-        <h1 className="font-heading text-4xl font-semibold text-foreground mb-4">{profile.displayName}</h1>
-        {profile.headline && (
-          <p className="font-body text-xl text-muted-foreground mb-8">{profile.headline}</p>
-        )}
         {profile.profileImageUrl && (
           <div className="relative w-32 h-32 rounded-full overflow-hidden mb-8 border-4 border-primary/30">
             <Image src={profile.profileImageUrl} alt={profile.displayName} fill className="object-cover" unoptimized />
@@ -116,5 +120,6 @@ export default async function ProfileAboutPage() {
         </div>
       </div>
     </main>
+    </>
   );
 }

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import SubpageHomeDesignBackground from '@/components/SubpageHomeDesignBackground';
+import PublicPageRibbonHero from '@/components/PublicPageRibbonHero';
 import { fetchProfileAffiliationsForLinksServer } from '@/lib/profileSiteServer';
 
 export default async function AffiliationsListPage() {
@@ -9,14 +10,9 @@ export default async function AffiliationsListPage() {
   return (
     <>
       <SubpageHomeDesignBackground />
-      <main className="min-h-screen py-24 px-4 sm:px-6 lg:px-8 bg-background">
+      <PublicPageRibbonHero title="Affiliations" lede="Boards, communities, and organizations." />
+      <main className="min-h-screen pt-10 pb-24 px-4 sm:px-6 lg:px-8 bg-background">
         <div className="max-w-6xl mx-auto">
-          <h1 className="font-heading text-3xl md:text-4xl font-semibold text-foreground mb-3">
-            Affiliations
-          </h1>
-          <p className="font-body text-muted-foreground mb-10 max-w-2xl">
-            Boards, communities, and organizations.
-          </p>
 
           {items.length === 0 ? (
             <p className="font-body text-muted-foreground">No affiliations listed yet.</p>

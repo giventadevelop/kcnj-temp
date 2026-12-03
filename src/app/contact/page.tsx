@@ -1,12 +1,18 @@
-import Link from 'next/link';
+import type { Metadata } from 'next';
 import {
   fetchPublishedPublicProfileForPagesServer,
   fetchTenantOrganizationForProfilePagesServer,
 } from '@/lib/profileSiteServer';
 import { ProfileContactPageClient } from '@/components/profile/ProfileContactPageClient';
-import { ContactOrgFacts } from '@/components/contact/ContactOrgFacts';
+import { PublicContactMessageForm } from '@/components/contact/PublicContactMessageForm';
+import PublicPageRibbonHero from '@/components/PublicPageRibbonHero';
 
 export const dynamic = 'force-dynamic';
+
+export const metadata: Metadata = {
+  title: 'Contact',
+  description: 'Send a message to Kerala Center of New Jersey (KCNJ). We reply to the email address you enter.',
+};
 
 const KCNJ_EMAIL = 'keralacenternj@gmail.com';
 
@@ -36,28 +42,21 @@ export default async function ProfileContactPage() {
   const email = org?.contactEmail?.trim() || KCNJ_EMAIL;
 
   return (
-    <main className="min-h-screen bg-background pt-28 pb-16">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <p className="font-caption text-sm uppercase tracking-widest text-primary mb-2">Contact</p>
-        <h1 className="font-heading text-4xl font-semibold text-foreground mb-4">Get in touch</h1>
-        <p className="font-body text-muted-foreground mb-8">
-          Kerala Center of New Jersey (KCNJ) is based in New Jersey, USA. Reach us by email for events, sponsorship, or
-          general questions.
-        </p>
-
-        <ContactOrgFacts orgName={orgName} address={address} phone={phone} email={email} />
-
-        {profile ? <ProfileContactPageClient profile={profile} /> : null}
-
-        <div className="mt-10 flex flex-wrap gap-4">
-          <Link href="/about" className="text-primary font-semibold hover:underline">
-            About →
-          </Link>
-          <Link href="/" className="text-primary font-semibold hover:underline">
-            Home →
-          </Link>
+      <main className="mh-events-page modernist-home">
+        <PublicPageRibbonHero
+          ariaLabel="Contact"
+          kicker="Contact"
+          title="Contact us"
+          lede="Send a message to the KCNJ team. A confirmation goes to the email you enter."
+        />
+        <div className="mh-events-body">
+          <PublicContactMessageForm orgName={orgName} address={address} phone={phone} email={email} />
+          {profile ? (
+            <div className="mt-12">
+              <ProfileContactPageClient profile={profile} />
+            </div>
+          ) : null}
         </div>
-      </div>
-    </main>
+      </main>
   );
 }

@@ -197,7 +197,7 @@ const Footer = () => {
                   <div className="footer-address text-gray-400 font-inter text-sm leading-relaxed text-left min-w-0 flex-1">
                     <span className="footer-contact-first-line">
                       <span className="font-medium text-gray-300">KCNJ</span>
-                      <CopyFieldButton value={addressCopyText} label="address" />
+                      <CopyFieldButton value={addressCopyText} label="address" className="footer-copy-btn" />
                     </span>
                     <span className="block">Kerala Center of New Jersey</span>
                     <span className="block mt-1">New Jersey, USA</span>
@@ -214,7 +214,7 @@ const Footer = () => {
                       >
                         {contactPhone}
                       </a>
-                      <CopyFieldButton value={contactPhone} label="phone number" />
+                      <CopyFieldButton value={contactPhone} label="phone number" className="footer-copy-btn" />
                     </span>
                   </div>
                 )}
@@ -229,7 +229,7 @@ const Footer = () => {
                       >
                         {contactEmail}
                       </a>
-                      <CopyFieldButton value={contactEmail} label="email address" />
+                      <CopyFieldButton value={contactEmail} label="email address" className="footer-copy-btn" />
                     </span>
                   </div>
                 )}

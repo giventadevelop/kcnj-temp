@@ -3566,7 +3566,7 @@ body.modernist-home .mh-event-card-loc-tools {
 }
 
 /* Match mh-event-detail-meta-icon: 48?48 solid square, white glyph */
-body.modernist-home .mh-event-icon-btn {
+.mh-event-icon-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -3582,38 +3582,37 @@ body.modernist-home .mh-event-icon-btn {
   transition: transform 0.2s ease, filter 0.2s ease;
 }
 
-body.modernist-home .mh-event-icon-btn svg {
+.mh-event-icon-btn svg {
   width: 1.5rem;
   height: 1.5rem;
   stroke: currentColor;
 }
 
-body.modernist-home .mh-event-icon-btn--copy {
+.mh-event-icon-btn--copy {
   color: #fff;
   background: #2563eb;
   border-color: #1d4ed8;
 }
 
-body.modernist-home .mh-event-icon-btn--copy:hover {
+.mh-event-icon-btn--copy:hover {
   filter: brightness(1.08);
   transform: scale(1.05);
 }
 
-body.modernist-home .mh-event-icon-btn--maps {
+.mh-event-icon-btn--maps {
   color: #fff;
   background: #15803d;
   border-color: #166534;
 }
 
-body.modernist-home .mh-event-icon-btn--maps:hover {
+.mh-event-icon-btn--maps:hover {
   filter: brightness(1.08);
   transform: scale(1.05);
 }
 
-body.modernist-home .mh-event-icon-btn--share {
-  color: #fff;
-  background: #7c3aed;
-  border-color: #6d28d9;
+.mh-event-icon-btn--share,
+.mh-event-icon-btn--play,
+.mh-event-icon-btn--download {
   width: auto;
   min-width: 48px;
   height: 48px;
@@ -3621,12 +3620,42 @@ body.modernist-home .mh-event-icon-btn--share {
   gap: 0.4rem;
 }
 
-body.modernist-home .mh-event-icon-btn--share:hover {
+.mh-event-icon-btn--share {
+  color: #fff;
+  background: #7c3aed;
+  border-color: #6d28d9;
+}
+
+.mh-event-icon-btn--share:hover {
   filter: brightness(1.08);
   transform: scale(1.05);
 }
 
-body.modernist-home .mh-event-icon-btn--share .share-btn-label {
+.mh-event-icon-btn--play {
+  color: #fff;
+  background: #d97706;
+  border-color: #b45309;
+}
+
+.mh-event-icon-btn--play:hover {
+  filter: brightness(1.08);
+  transform: scale(1.05);
+}
+
+.mh-event-icon-btn--download {
+  color: #fff;
+  background: #0f766e;
+  border-color: #115e59;
+}
+
+.mh-event-icon-btn--download:hover {
+  filter: brightness(1.08);
+  transform: scale(1.05);
+}
+
+.mh-event-icon-btn--share .share-btn-label,
+.mh-event-icon-btn--play .share-btn-label,
+.mh-event-icon-btn--download .share-btn-label {
   font-size: 0.8125rem;
   font-weight: 600;
   line-height: 1;
@@ -5968,3 +5997,296 @@ body.modernist-home .mh-contact-cta-pill {
   font-weight: 500;
 }
 
+/* Public contact page — details + message form (ported from mcefee-temp, KCNJ organic tokens) */
+body.modernist-home .mh-contact-layout {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.8fr) minmax(0, 1.35fr);
+  gap: 48px 64px;
+  align-items: start;
+}
+
+body.modernist-home .mh-contact-details h2,
+body.modernist-home .mh-contact-form h2 {
+  margin: 0 0 12px;
+  font-family: var(--mh-font-heading, var(--mh-font));
+  font-weight: var(--mh-font-heading-weight, 800);
+  font-size: clamp(26px, 3vw, 36px);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--mh-brand-green, var(--mh-text));
+}
+
+body.modernist-home .mh-contact-details p,
+body.modernist-home .mh-contact-form > p {
+  margin: 0 0 24px;
+  max-width: 42ch;
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--mh-neutral-800);
+}
+
+body.modernist-home .mh-contact-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.modernist-home .mh-contact-facts li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 16px;
+  border-top: 2px solid var(--mh-divider);
+}
+
+body.modernist-home .mh-contact-facts span {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mh-neutral-700);
+}
+
+body.modernist-home .mh-contact-facts a,
+body.modernist-home .mh-contact-facts strong {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--mh-text);
+  text-decoration: none;
+}
+
+/* Values sit inside a label-styled span; keep them in normal case */
+body.modernist-home .mh-contact-facts li > span:not(.mh-contact-fact-label) {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+body.modernist-home .mh-contact-facts a[href^='mailto'],
+body.modernist-home .mh-contact-facts a[href^='tel'] {
+  color: var(--mh-accent);
+  text-underline-offset: 3px;
+}
+
+body.modernist-home .mh-contact-facts a:hover {
+  text-decoration: underline;
+}
+
+body.modernist-home .mh-contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--mh-surface);
+  border-top: 4px solid var(--mh-brand-green, var(--mh-text));
+  border-radius: var(--mh-radius-md, 0);
+  padding: 28px 24px 32px;
+}
+
+body.modernist-home .mh-contact-form > p {
+  margin-bottom: 4px;
+}
+
+body.modernist-home .mh-contact-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+body.modernist-home .mh-contact-fields label,
+body.modernist-home .mh-contact-form label.mh-contact-span {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mh-neutral-700);
+}
+
+body.modernist-home .mh-contact-span {
+  grid-column: 1 / -1;
+}
+
+body.modernist-home .mh-contact-form input,
+body.modernist-home .mh-contact-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: var(--mh-font);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--mh-text);
+  background: var(--mh-bg);
+  border: 1px solid var(--mh-neutral-300);
+  border-radius: var(--mh-radius-sm, 0);
+  padding: 12px 14px;
+}
+
+body.modernist-home .mh-contact-form textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+body.modernist-home .mh-contact-form input:focus,
+body.modernist-home .mh-contact-form textarea:focus {
+  outline: 2px solid var(--mh-accent);
+  outline-offset: 1px;
+  border-color: var(--mh-accent);
+}
+
+body.modernist-home .mh-contact-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: normal;
+  text-transform: none;
+  line-height: 22px;
+  color: var(--mh-neutral-800);
+}
+
+body.modernist-home .mh-contact-form .mh-contact-consent input {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  margin: 0;
+  padding: 0;
+  flex-shrink: 0;
+  cursor: pointer;
+  border-radius: 6px;
+  accent-color: var(--mh-brand-green, var(--mh-accent));
+}
+
+body.modernist-home .mh-contact-consent {
+  align-items: center;
+  gap: 14px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* Icon beside each contact detail label */
+body.modernist-home .mh-contact-facts .mh-contact-fact-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+body.modernist-home .mh-contact-fact-label svg {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  color: var(--mh-accent);
+}
+
+/* Leading icon inside an input (email, phone) */
+body.modernist-home .mh-contact-input-icon {
+  position: relative;
+  display: block;
+}
+
+body.modernist-home .mh-contact-input-icon svg {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  color: var(--mh-neutral-700);
+  pointer-events: none;
+}
+
+body.modernist-home .mh-contact-form .mh-contact-input-icon input {
+  padding-left: 46px;
+}
+
+body.modernist-home .mh-contact-input-icon:focus-within svg {
+  color: var(--mh-accent);
+}
+
+/* Submit result banner: solid tint, thick left rule, icon */
+body.modernist-home .mh-contact-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0;
+  padding: 14px 16px;
+  border: 2px solid currentColor;
+  border-left-width: 6px;
+  border-radius: var(--mh-radius-sm, 0);
+  font-size: 15px;
+  line-height: 22px;
+}
+
+body.modernist-home .mh-contact-status p {
+  margin: 2px 0 0;
+  font-weight: 600;
+  color: var(--mh-text);
+}
+
+body.modernist-home .mh-contact-status-title {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+body.modernist-home .mh-contact-status-icon {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+}
+
+/* Success = KCNJ logo green; error = red (copper accent reads too soft for an error) */
+body.modernist-home .mh-contact-status--ok {
+  color: var(--mh-brand-green, #15803d);
+  background: #e3f1e7;
+}
+
+body.modernist-home .mh-contact-status--err {
+  color: #b42318;
+  background: #fef3f2;
+}
+
+body.modernist-home .mh-contact-form .mh-btn {
+  margin-top: 4px;
+  padding: 14px 22px;
+  font-size: 14px;
+  gap: 10px;
+}
+
+body.modernist-home .mh-contact-form .mh-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+body.modernist-home .mh-contact-spin {
+  animation: mh-contact-spin 0.9s linear infinite;
+}
+
+@keyframes mh-contact-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+body.modernist-home .mh-contact-form .mh-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 900px) {
+  body.modernist-home .mh-contact-layout,
+  body.modernist-home .mh-contact-fields {
+    grid-template-columns: 1fr;
+  }
+}
