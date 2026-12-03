@@ -396,7 +396,7 @@ export default function ManualPaymentSuccessClient({
   return (
     <div className="min-h-screen bg-gray-100" style={{ overflowX: 'hidden' }}>
       {/* HERO SECTION */}
-      <section className="hero-section" style={{
+      <section className="hero-section mh-flow-flyer" style={{
         position: 'relative',
         marginTop: '0',
         backgroundColor: 'transparent',
@@ -406,7 +406,7 @@ export default function ManualPaymentSuccessClient({
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: '80px 0 0 0'
+        padding: '140px 0 0 0'
       }}>
         <img
           src={heroImageUrl || defaultHeroImageUrl}

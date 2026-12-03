@@ -1,0 +1,257 @@
+/*
+ * Event ticketing, checkout, registration and donation pages (/events/[id]/*).
+ *
+ * Those pages are built from generic Tailwind markup (white cards, blue buttons,
+ * gray backgrounds). Instead of rewriting each page, `.mh-flow-page` (added by
+ * EventFlowShell in each route's layout.tsx) maps that markup onto the same design
+ * tokens as the home page. The first block is the only site-specific part: point the
+ * --flow-* variables at this site's home tokens; the rules below are shared.
+ */
+
+/* ── Site tokens (KCNJ: organic modernist home) ─────────────────────────── */
+body .mh-flow-page {
+  --flow-text: var(--mh-text);
+  --flow-muted: var(--mh-neutral-700);
+  --flow-heading: var(--mh-brand-green, var(--mh-text));
+  --flow-heading-font: var(--mh-font-heading);
+  --flow-heading-weight: var(--mh-font-heading-weight);
+  --flow-font: var(--mh-font);
+  --flow-surface: var(--mh-neutral-100);
+  --flow-surface-2: var(--mh-surface);
+  --flow-border: var(--mh-divider);
+  --flow-accent: var(--mh-accent);
+  --flow-accent-hover: var(--mh-accent-600);
+  --flow-on-accent: #fff;
+  --flow-accent-2: var(--mh-brand-green, var(--mh-accent-2));
+  --flow-accent-2-hover: var(--mh-brand-green-mid, var(--mh-accent-2-700));
+  --flow-tint: var(--mh-accent-2-100);
+  --flow-radius-card: var(--mh-radius-lg);
+  --flow-radius-control: var(--mh-radius-sm);
+  --flow-radius-btn: var(--mh-radius-pill);
+  --flow-shadow: var(--mh-shadow-md);
+  --flow-page-bg: transparent;
+}
+
+/* ── Shared rules ───────────────────────────────────────────────────────── */
+body .mh-flow-page {
+  font-family: var(--flow-font);
+  color: var(--flow-text);
+  background: var(--flow-page-bg);
+}
+
+/* Page roots: drop the gray / gradient backgrounds and the header-clearance
+   padding — the ribbon above already clears the fixed header. */
+body .mh-flow-page .min-h-screen {
+  background: transparent !important;
+  min-height: 50vh;
+}
+body .mh-flow-page > .mh-events-hero + *,
+body .mh-flow-page > .mh-events-hero + * > .min-h-screen {
+  padding-top: 1.5rem !important;
+}
+
+/* Soft gradient banners (e.g. registration success) take the site tint;
+   gradient icon badges take the brand colour. */
+body .mh-flow-page :is([class*="from-"][class*="-50 "], [class*="from-"][class*="-100 "]):not(.min-h-screen):not(button):not(a) {
+  background: var(--flow-tint) !important;
+  border-color: var(--flow-border) !important;
+}
+body .mh-flow-page .rounded-full:is([class*="from-emerald-5"], [class*="from-blue-5"], [class*="from-indigo-5"], [class*="from-green-5"]) {
+  background: var(--flow-accent-2) !important;
+}
+
+/* Event flyer under the ribbon: framed like the event detail page. */
+body .mh-flow-page .mh-flow-flyer {
+  padding: 0 !important;
+  margin: 1.5rem auto 0 !important;
+  min-height: 0 !important;
+  width: calc(100% - 2rem) !important;
+  max-width: 1100px;
+  border-radius: var(--flow-radius-card);
+  overflow: hidden;
+  box-shadow: var(--flow-shadow);
+}
+body .mh-flow-page .mh-flow-flyer img {
+  border-radius: 0 !important;
+}
+body .mh-flow-page .mh-flow-flyer .hero-overlay {
+  display: none;
+}
+/* The flyer replaces the old 80px spacer under the full-bleed image. */
+body .mh-flow-page .mh-flow-flyer + * {
+  margin-top: 0 !important;
+}
+
+/* Headings */
+body .mh-flow-page :is(h1, h2, h3) {
+  font-family: var(--flow-heading-font);
+  font-weight: var(--flow-heading-weight);
+  color: var(--flow-heading);
+  letter-spacing: normal;
+}
+body .mh-flow-page :is(h4, h5, h6) {
+  color: var(--flow-heading);
+}
+
+/* Text */
+body .mh-flow-page :is(.text-gray-900, .text-gray-800, .text-gray-700, .text-slate-900, .text-slate-800) {
+  color: var(--flow-text);
+}
+body .mh-flow-page :is(.text-gray-600, .text-gray-500, .text-slate-600, .text-slate-500) {
+  color: var(--flow-muted);
+}
+body .mh-flow-page :is(.text-blue-500, .text-blue-600, .text-blue-700, .text-indigo-500, .text-indigo-600, .text-indigo-700, .text-purple-600, .text-teal-600) {
+  color: var(--flow-accent-2);
+}
+
+/* Cards: white / slate panels with a shadow become home-style surfaces. */
+body .mh-flow-page :is(.bg-white, .bg-slate-50, .bg-gray-50)[class*="shadow"] {
+  background: var(--flow-surface) !important;
+  border: 1px solid var(--flow-border) !important;
+  border-radius: var(--flow-radius-card);
+  box-shadow: var(--flow-shadow);
+}
+/* Nested panels (ticket rows, summaries) stay flat inside a card. */
+body .mh-flow-page [class*="shadow"] :is(.bg-white, .bg-slate-50, .bg-gray-50)[class*="shadow"] {
+  background: #fff !important;
+  border-radius: var(--flow-radius-control);
+  box-shadow: none;
+}
+
+/* Soft info panels (blue / indigo / purple tints) take the site tint. */
+body .mh-flow-page :is(.bg-blue-50, .bg-indigo-50, .bg-purple-50, .bg-sky-50, .bg-teal-50) {
+  background: var(--flow-tint) !important;
+  border-color: var(--flow-border) !important;
+}
+
+/* Primary buttons: any saturated blue/indigo/purple/green/teal fill or gradient. */
+body .mh-flow-page :is(button, a, input[type="submit"]):is(
+  .bg-blue-500, .bg-blue-600, .bg-blue-700,
+  .bg-indigo-500, .bg-indigo-600, .bg-indigo-700,
+  .bg-purple-500, .bg-purple-600, .bg-purple-700,
+  .bg-violet-500, .bg-violet-600,
+  .bg-teal-500, .bg-teal-600,
+  .bg-sky-500, .bg-sky-600,
+  .bg-cyan-500, .bg-cyan-600,
+  .bg-green-500, .bg-green-600, .bg-green-700,
+  .bg-emerald-500, .bg-emerald-600,
+  .bg-gradient-to-r, .bg-gradient-to-br
+):not(:disabled) {
+  background: var(--flow-accent) !important;
+  border-color: var(--flow-accent) !important;
+  color: var(--flow-on-accent) !important;
+  border-radius: var(--flow-radius-btn) !important;
+  font-family: var(--flow-heading-font);
+  font-weight: var(--flow-heading-weight);
+  box-shadow: var(--flow-shadow);
+}
+body .mh-flow-page :is(button, a, input[type="submit"]):is(
+  .bg-blue-500, .bg-blue-600, .bg-blue-700,
+  .bg-indigo-500, .bg-indigo-600, .bg-indigo-700,
+  .bg-purple-500, .bg-purple-600, .bg-purple-700,
+  .bg-violet-500, .bg-violet-600,
+  .bg-teal-500, .bg-teal-600,
+  .bg-sky-500, .bg-sky-600,
+  .bg-cyan-500, .bg-cyan-600,
+  .bg-green-500, .bg-green-600, .bg-green-700,
+  .bg-emerald-500, .bg-emerald-600,
+  .bg-gradient-to-r, .bg-gradient-to-br
+):not(:disabled):hover {
+  background: var(--flow-accent-hover) !important;
+}
+/* Secondary (outlined / gray) buttons */
+body .mh-flow-page :is(button, a):is(.bg-gray-200, .bg-gray-300, .border-gray-300, .border-blue-600, .border-indigo-600)[class*="rounded"]:not([type="checkbox"]) {
+  border-radius: var(--flow-radius-btn);
+}
+
+/* Form controls */
+body .mh-flow-page :is(input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]), select, textarea) {
+  border-radius: var(--flow-radius-control) !important;
+  border-color: var(--flow-border) !important;
+  background-color: #fff;
+  font-family: var(--flow-font);
+  color: var(--flow-text);
+}
+body .mh-flow-page :is(input, select, textarea):focus {
+  outline: 2px solid var(--flow-accent) !important;
+  outline-offset: 1px;
+  border-color: var(--flow-accent) !important;
+  box-shadow: none !important;
+}
+body .mh-flow-page :is(input[type="checkbox"], input[type="radio"]) {
+  accent-color: var(--flow-accent-2);
+}
+
+/* Pastel icon-tile action buttons (Submit, Return to Home, Pay…) become the
+   home page's solid accent button; the icon tile turns into a light chip. */
+body .mh-flow-page :is(button, a):is(
+  .bg-teal-100, .bg-indigo-100, .bg-blue-100, .bg-green-100, .bg-emerald-100,
+  .bg-purple-100, .bg-sky-100, .bg-cyan-100, .bg-violet-100
+):has(> span):not(:disabled) {
+  background: var(--flow-accent) !important;
+  border-radius: var(--flow-radius-btn) !important;
+  box-shadow: var(--flow-shadow);
+}
+body .mh-flow-page :is(button, a):is(
+  .bg-teal-100, .bg-indigo-100, .bg-blue-100, .bg-green-100, .bg-emerald-100,
+  .bg-purple-100, .bg-sky-100, .bg-cyan-100, .bg-violet-100
+):has(> span):not(:disabled):hover {
+  background: var(--flow-accent-hover) !important;
+}
+body .mh-flow-page :is(button, a):is(
+  .bg-teal-100, .bg-indigo-100, .bg-blue-100, .bg-green-100, .bg-emerald-100,
+  .bg-purple-100, .bg-sky-100, .bg-cyan-100, .bg-violet-100
+):has(> span):not(:disabled) :is(span, svg, p) {
+  color: var(--flow-on-accent) !important;
+  font-family: var(--flow-heading-font);
+  font-weight: var(--flow-heading-weight);
+}
+body .mh-flow-page :is(button, a):is(
+  .bg-teal-100, .bg-indigo-100, .bg-blue-100, .bg-green-100, .bg-emerald-100,
+  .bg-purple-100, .bg-sky-100, .bg-cyan-100, .bg-violet-100
+):has(> span):not(:disabled) > div {
+  background: color-mix(in srgb, var(--flow-on-accent) 22%, transparent) !important;
+  border-radius: var(--flow-radius-btn);
+}
+
+/* Disabled primary buttons: same accent, faded. */
+body .mh-flow-page :is(button, input[type="submit"]):disabled:is(
+  .bg-blue-500, .bg-blue-600, .bg-indigo-500, .bg-indigo-600, .bg-purple-600,
+  .bg-teal-500, .bg-teal-600, .bg-green-600, .bg-emerald-600,
+  .bg-gradient-to-r, .bg-gradient-to-br
+) {
+  background: var(--flow-accent) !important;
+  color: var(--flow-on-accent) !important;
+  border-radius: var(--flow-radius-btn) !important;
+  opacity: 0.45;
+}
+
+/* Blue / indigo outlines (drop zones, selected rows) follow the site accent. */
+body .mh-flow-page :is(.border-blue-200, .border-blue-300, .border-blue-400, .border-blue-500, .border-indigo-200, .border-indigo-300, .border-indigo-500) {
+  border-color: color-mix(in srgb, var(--flow-accent-2) 45%, transparent) !important;
+}
+
+/* File pickers (proof of payment, attachments): the browser's "Choose File"
+   button takes the site's primary button style. */
+body .mh-flow-page input[type="file"] {
+  padding: 0.4rem !important;
+  cursor: pointer;
+  color: var(--flow-muted);
+  font-family: var(--flow-font);
+}
+body .mh-flow-page input[type="file"]::file-selector-button {
+  margin-right: 0.9rem;
+  padding: 0.55rem 1.25rem;
+  border: 1px solid var(--flow-accent);
+  border-radius: var(--flow-radius-btn);
+  background: var(--flow-accent);
+  color: var(--flow-on-accent);
+  font-family: var(--flow-heading-font);
+  font-weight: var(--flow-heading-weight);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+body .mh-flow-page input[type="file"]::file-selector-button:hover {
+  background: var(--flow-accent-hover);
+  border-color: var(--flow-accent-hover);
+}

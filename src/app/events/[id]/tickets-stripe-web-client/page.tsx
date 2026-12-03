@@ -1107,7 +1107,7 @@ export default function TicketingPage() {
       <>
         <div className="min-h-screen bg-gray-100 flex flex-col" style={{ overflowX: 'hidden' }}>
           {/* HERO SECTION - Full width bleeding to header */}
-          <section className="hero-section" style={{
+          <section className="hero-section mh-flow-flyer" style={{
             position: 'relative',
             marginTop: '0',
             backgroundColor: 'transparent',
@@ -1284,7 +1284,7 @@ export default function TicketingPage() {
   return (
     <div className="min-h-screen bg-gray-100 flex flex-col" style={{ overflowX: 'hidden' }}>
       {/* HERO SECTION - Full width bleeding to header */}
-      <section className="hero-section" style={{
+      <section className="hero-section mh-flow-flyer" style={{
         position: 'relative',
         marginTop: '0',
         backgroundColor: 'transparent',

@@ -398,7 +398,7 @@ export default function ManualCheckoutClient({ initialData, eventId, event }: Ma
     <div className="min-h-screen bg-gray-50">
       {/* Hero Image */}
       {heroImageUrl && (
-        <div className="relative w-full h-auto">
+        <div className="relative w-full h-auto mh-flow-flyer">
           <Image
             src={heroImageUrl}
             alt={eventData.title}

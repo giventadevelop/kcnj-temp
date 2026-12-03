@@ -699,7 +699,7 @@ export default function CheckoutClient({ initialData, eventId }: CheckoutClientP
   return (
     <div className="min-h-screen bg-gray-100 flex flex-col" style={{ overflowX: 'hidden' }}>
       {/* HERO SECTION */}
-      <section className="hero-section" style={{
+      <section className="hero-section mh-flow-flyer" style={{
         position: 'relative',
         marginTop: '0',
         backgroundColor: 'transparent',
