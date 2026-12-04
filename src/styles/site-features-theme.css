@@ -1,0 +1,26 @@
+/*
+ * KCNJ theme for the shared features from @adwiise/site-features.
+ * Level 1 of the theming contract: point the --sf-* tokens at this site's event-flow
+ * tokens (src/styles/public-flow.css), which already follow the home page design.
+ */
+body .mh-flow-page {
+  --sf-font: var(--flow-font);
+  --sf-heading-font: var(--flow-heading-font);
+  --sf-heading-weight: var(--flow-heading-weight);
+  --sf-text: var(--flow-text);
+  --sf-muted: var(--flow-muted);
+  --sf-heading: var(--flow-heading);
+  --sf-surface: var(--flow-surface);
+  --sf-surface-2: #fff;
+  --sf-row-bg: #fff;
+  --sf-border: var(--flow-border);
+  --sf-accent: var(--flow-accent);
+  --sf-accent-hover: var(--flow-accent-hover);
+  --sf-on-accent: var(--flow-on-accent);
+  --sf-accent-2: var(--flow-accent-2);
+  --sf-tint: var(--flow-tint);
+  --sf-radius-card: var(--flow-radius-card);
+  --sf-radius-control: var(--flow-radius-control);
+  --sf-radius-btn: var(--flow-radius-btn);
+  --sf-shadow: var(--flow-shadow);
+}

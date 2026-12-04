@@ -28,6 +28,9 @@ const nextConfig = {
   },
   reactStrictMode: true,
 
+  // Shared satellite features ship TypeScript source; compile them with the app.
+  transpilePackages: ['@adwiise/site-features'],
+
   // Enable image optimization
   images: {
     remotePatterns: [
