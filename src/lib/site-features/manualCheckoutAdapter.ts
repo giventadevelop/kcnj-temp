@@ -21,6 +21,15 @@ export const manualCheckoutAdapter: ManualCheckoutAdapter = {
   },
   loadCheckoutData: (eventId) => getCheckoutData(eventId),
   fetchPaymentMethods: fetchManualPaymentMethodsAction,
+  // Methods this event accepts, with pay-to details. Empty when the event and tenant configure none.
+  async loadEventPaymentMethods(eventId) {
+    const apiBase = getApiBaseUrl();
+    if (!apiBase) throw new Error('API_BASE_URL not configured');
+    const res = await fetchWithJwtRetry(`${apiBase}/api/event-manual-payment-methods/event/${eventId}/checkout`, { cache: 'no-store' });
+    if (!res.ok) throw new Error(`Failed to load event payment methods: ${res.status}`);
+    const data = await res.json();
+    return Array.isArray(data) ? data : [];
+  },
   createPaymentRequest: createManualPaymentRequestAction,
 };
 
