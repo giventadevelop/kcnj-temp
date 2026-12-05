@@ -1,5 +1,5 @@
 "use client";
-import type { CalendarView } from '../types/calendar.types';
+import type { CalendarView } from '../types';
 
 export function ViewSwitcher({
   view,

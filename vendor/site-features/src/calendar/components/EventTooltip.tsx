@@ -1,8 +1,21 @@
 "use client";
 import React from 'react';
 import { createPortal } from 'react-dom';
-import { FaCalendarAlt, FaClock, FaMapMarkerAlt, FaTimes } from 'react-icons/fa';
-import type { CalendarEvent } from '../types/calendar.types';
+
+type IconProps = { className?: string };
+const icon = (d: string) =>
+  function Icon({ className }: IconProps) {
+    return (
+      <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d={d} />
+      </svg>
+    );
+  };
+const FaTimes = icon('M6 6l12 12M18 6L6 18');
+const FaCalendarAlt = icon('M8 7V3m8 4V3M5 11h14M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z');
+const FaClock = icon('M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z');
+const FaMapMarkerAlt = icon('M12 21s-7-6.2-7-11a7 7 0 1114 0c0 4.8-7 11-7 11zm0-8.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z');
+import type { CalendarEvent } from '../types';
 
 interface EventTooltipProps {
   event: CalendarEvent | null;

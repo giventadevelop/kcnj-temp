@@ -1,9 +1,9 @@
 "use client";
 import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
-import type { CalendarEvent } from '../types/calendar.types';
+import type { CalendarEvent } from '../types';
 import { EventTooltip } from './EventTooltip';
-import { eventOccursOnDate, toLocalYmd } from '../utils/eventFormatters';
+import { eventOccursOnDate, toLocalYmd } from '../eventFormatters';
 
 export function DayView({
   events,
