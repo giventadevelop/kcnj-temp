@@ -11,29 +11,13 @@ import {
   Phone,
   Send,
 } from 'lucide-react';
+import {
+  CONTACT_FORM_TEXT,
+  firstContactFormError,
+  submitContactForm,
+  validateContactForm,
+} from '@adwiise/site-features/contact-form';
 import { CopyFieldButton } from '@/components/CopyFieldButton';
-import { buildContactFormPayload } from '@/lib/contactForm';
-
-const FRIENDLY_SEND_FAILED =
-  "We couldn't deliver your message just now. Please try again in a few minutes, or email us using the address on this page.";
-
-function parseContactApiFailure(data: unknown): { failed: boolean; technicalDetail: string } {
-  if (!data || typeof data !== 'object') return { failed: false, technicalDetail: '' };
-  const d = data as { success?: boolean; error?: string; message?: string };
-  if (d.success === false) {
-    const raw =
-      typeof d.error === 'string' && d.error.trim()
-        ? d.error.trim()
-        : typeof d.message === 'string' && d.message.trim()
-          ? d.message.trim()
-          : '';
-    return { failed: true, technicalDetail: raw || '(success=false, no error string)' };
-  }
-  if (d.success !== true && typeof d.error === 'string' && d.error.trim()) {
-    return { failed: true, technicalDetail: d.error.trim() };
-  }
-  return { failed: false, technicalDetail: '' };
-}
 
 type PublicContactMessageFormProps = {
   orgName: string;
@@ -60,67 +44,35 @@ export function PublicContactMessageForm({ orgName, address, phone, email }: Pub
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [submitMessage, setSubmitMessage] = useState('');
 
-  const fail = (text: string) => {
-    setSubmitStatus('error');
-    setSubmitMessage(text);
-  };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
-    const name = fullName.trim();
-    const from = senderEmail.trim();
-    const note = message.trim();
-
-    if (!name || name.length < 2) return fail('Please enter your name (at least 2 characters).');
-    if (!from || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(from)) return fail('Please enter a valid email address.');
-    if (!note || note.length < 10) return fail('Please enter a message (at least 10 characters).');
-    if (!consent) return fail('Please agree to data collection to submit.');
+    if (isSubmitting) return;
+    const values = { name: fullName, email: senderEmail, phone: phoneNumber, message, consent };
+    const invalid = firstContactFormError(validateContactForm(values));
+    if (invalid) {
+      setSubmitStatus('error');
+      setSubmitMessage(invalid);
+      return;
+    }
 
     setIsSubmitting(true);
     setSubmitStatus('idle');
     setSubmitMessage('');
-
-    const [firstName, ...restNameParts] = name.split(/\s+/);
-    const lastName = restNameParts.join(' ').trim() || 'N/A';
-    const messageBody = phoneNumber.trim() ? `${note}\n\nPhone: ${phoneNumber.trim()}` : note;
-
-    try {
-      const response = await fetch('/api/proxy/contact-form-email', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(
-          buildContactFormPayload({ firstName, lastName, messageBody, senderEmail: from })
-        ),
-      });
-
-      const data = await response.json().catch(() => ({}));
-      const { failed: bodyFailed, technicalDetail } = parseContactApiFailure(data);
-
-      if (response.ok && !bodyFailed) {
-        setSubmitStatus('success');
-        setSubmitMessage(
-          'Thank you. Your message was sent, and a copy is on its way to the email you entered.'
-        );
-        setFullName('');
-        setSenderEmail('');
-        setPhoneNumber('');
-        setMessage('');
-        setConsent(false);
-      } else {
-        console.error('[PublicContactMessageForm] Contact send failed', {
-          technicalDetail,
-          httpStatus: response.status,
-          responseBody: data,
-        });
-        fail(FRIENDLY_SEND_FAILED);
-      }
-    } catch (err) {
-      console.error('[PublicContactMessageForm] Contact send exception', err);
-      fail(FRIENDLY_SEND_FAILED);
-    } finally {
-      setIsSubmitting(false);
+    const result = await submitContactForm(values);
+    setIsSubmitting(false);
+    if (!result.ok) {
+      console.error('[PublicContactMessageForm] Contact send failed', result);
+      setSubmitStatus('error');
+      setSubmitMessage(CONTACT_FORM_TEXT.sendFailed);
+      return;
     }
+    setSubmitStatus('success');
+    setSubmitMessage(CONTACT_FORM_TEXT.sent);
+    setFullName('');
+    setSenderEmail('');
+    setPhoneNumber('');
+    setMessage('');
+    setConsent(false);
   };
 
   return (
