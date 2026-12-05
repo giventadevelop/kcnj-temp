@@ -93,6 +93,20 @@ const isPublicRouteClerk = createRouteMatcher([
   '/family(.*)',
 ]);
 
+/**
+ * Guest card checkout: visitors can buy event tickets by card without signing in.
+ * On by default; set GUEST_CHECKOUT_ENABLED=false in the site's environment to require sign-in again.
+ * Donations are already public (/events/..., /donate). Membership checkout always requires sign-in.
+ */
+const GUEST_CHECKOUT_ENABLED = process.env.GUEST_CHECKOUT_ENABLED !== 'false';
+const isGuestCheckoutRoute = createRouteMatcher([
+  '/api/stripe/event-checkout(.*)',
+  '/api/stripe/payment-intent(.*)',
+  '/event/success(.*)',
+]);
+const isPublicRoute = (req: NextRequest) =>
+  isPublicRouteClerk(req) || (GUEST_CHECKOUT_ENABLED && isGuestCheckoutRoute(req));
+
 // Clerk 6: default export MUST be clerkMiddleware() so auth() is detected in layout
 export default clerkMiddleware(
   async (auth, req: NextRequest) => {
@@ -110,7 +124,7 @@ export default clerkMiddleware(
     const userAgent = req.headers.get('user-agent') || 'unknown';
 
     // Protect only non-public routes (v6: opt-in protection)
-    if (!isPublicRouteClerk(req)) {
+    if (!isPublicRoute(req)) {
       await auth.protect();
     }
 
@@ -119,7 +133,7 @@ export default clerkMiddleware(
     // Public routes (/, /mosc-old, /mosc, /events, etc.) don't need auth state in middleware,
     // so skipping this call saves significant latency on the critical render path.
     let resolvedAuth: { userId?: string | null; sessionId?: string | null } | null = null;
-    if (!isPublicRouteClerk(req)) {
+    if (!isPublicRoute(req)) {
       resolvedAuth = await auth();
     }
     debugLog('[MIDDLEWARE] afterAuth called for:', pathname);
