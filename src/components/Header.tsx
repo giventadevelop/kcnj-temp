@@ -38,6 +38,8 @@ const navItemCatalog = [
     dropdown: [
       { name: 'Polls', href: '/polls' },
       { name: 'Focus Groups', href: '/focus-groups' },
+      // Facility Rentals (@adwiise/site-features/facility-rentals): opt in with NEXT_PUBLIC_FACILITY_RENTALS_ENABLED=true
+      ...(process.env.NEXT_PUBLIC_FACILITY_RENTALS_ENABLED === 'true' ? [{ name: 'Facility Rentals', href: '/facilities', requiresAuth: false }] : []),
       { name: 'Profile', href: '/profile', requiresAuth: true },
       { name: 'Members', href: '/member-portal', requiresAuth: true },
       { name: 'Membership', href: '/sign-up' },

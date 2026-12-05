@@ -77,6 +77,7 @@ const isPublicRouteClerk = createRouteMatcher([
   '/charity-theme(.*)',
   '/calendar(.*)',
   '/focus-groups(.*)',
+  '/facilities(.*)',
   '/pricing(.*)',
   // Membership hub + sub-pages: call auth() in server components but do not auth.protect() here.
   // Matches /pricing — avoids satellite RSC prefetch CORS when signInUrl points at primary domain.
