@@ -18,6 +18,11 @@ import { DEFAULT_HEADER_RIBBON_IMAGE } from '@/lib/headerRibbon';
 import EventCardResultsPanel from '@/components/competitions/EventCardResultsPanel';
 import { ShareButton } from '@/components/ShareButton';
 import { CopyFieldButton } from '@/components/CopyFieldButton';
+import { EventAgenda } from '@adwiise/site-features/event-agenda';
+import SiteFeaturesUI from '@/components/site-features/SiteFeaturesUI';
+import { loadEventAgendaAction } from '@/lib/site-features/eventAgendaActions';
+import '@adwiise/site-features/styles.css';
+import '@/styles/site-features-theme.css';
 import '@/styles/modernist-homepage.css';
 
 // Helper function to get initials from a name
@@ -839,6 +844,9 @@ export default function EventDetailsPage() {
                   </div>
                 </div>
               )}
+
+              {/* Agenda flyer and event-day program: @adwiise/site-features/event-agenda */}
+              <SiteFeaturesUI><EventAgenda eventId={Number(eventId)} eventStartDate={event.startDate} load={loadEventAgendaAction} /></SiteFeaturesUI>
 
               {/* Contact Information Section */}
               {contacts.length > 0 && (
