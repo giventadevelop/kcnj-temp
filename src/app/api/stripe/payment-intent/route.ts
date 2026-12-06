@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { guestCheckoutBlocked } from '@/lib/site-features/siteFlags';
 import { stripe } from '@/lib/stripe';
 import { getAppUrl, getTenantId, getPaymentMethodDomainId } from '@/lib/env';
 import crypto from 'crypto';
@@ -9,6 +10,10 @@ type CartItem = {
 };
 
 export async function POST(req: NextRequest) {
+  // Guest checkout is a per-tenant switch (tenant_settings.guest_checkout_enabled, super admin only).
+  if (await guestCheckoutBlocked()) {
+    return new NextResponse('Please sign in to buy tickets.', { status: 401 });
+  }
   try {
     const body = await req.json();
     const cart: CartItem[] = Array.isArray(body.cart) ? body.cart : [];

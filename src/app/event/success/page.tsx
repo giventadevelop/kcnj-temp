@@ -1,4 +1,6 @@
 import { Suspense } from 'react';
+import { redirect } from 'next/navigation';
+import { guestCheckoutBlocked } from '@/lib/site-features/siteFlags';
 import { notFound } from 'next/navigation';
 import { getAppUrl } from '@/lib/env';
 import { formatInTimeZone } from 'date-fns-tz';
@@ -102,6 +104,10 @@ async function findPaymentTransactionByPaymentIntentId(paymentIntentId: string):
 }
 
 export default async function SuccessPage({ searchParams }: SuccessPageProps) {
+  // Guest checkout is a per-tenant switch (tenant_settings.guest_checkout_enabled, super admin only).
+  if (await guestCheckoutBlocked()) {
+    redirect('/sign-in');
+  }
   // Next.js 15+ requires awaiting searchParams
   const resolvedSearchParams = typeof searchParams.then === 'function' ? await searchParams : searchParams;
   const { eventId, session_id, pi, attendeeId, transactionId } = resolvedSearchParams;

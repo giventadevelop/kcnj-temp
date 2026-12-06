@@ -96,17 +96,18 @@ const isPublicRouteClerk = createRouteMatcher([
 
 /**
  * Guest card checkout: visitors can buy event tickets by card without signing in.
- * On by default; set GUEST_CHECKOUT_ENABLED=false in the site's environment to require sign-in again.
+ * Middleware always leaves these routes open; whether guests may use them is the per-tenant switch
+ * tenant_settings.guest_checkout_enabled (super admin only, hub admin Tenant Settings), checked in the
+ * routes themselves with guestCheckoutBlocked() from src/lib/site-features/siteFlags.ts.
  * Donations are already public (/events/..., /donate). Membership checkout always requires sign-in.
  */
-const GUEST_CHECKOUT_ENABLED = process.env.GUEST_CHECKOUT_ENABLED !== 'false';
 const isGuestCheckoutRoute = createRouteMatcher([
   '/api/stripe/event-checkout(.*)',
   '/api/stripe/payment-intent(.*)',
   '/event/success(.*)',
 ]);
 const isPublicRoute = (req: NextRequest) =>
-  isPublicRouteClerk(req) || (GUEST_CHECKOUT_ENABLED && isGuestCheckoutRoute(req));
+  isPublicRouteClerk(req) || isGuestCheckoutRoute(req);
 
 // Clerk 6: default export MUST be clerkMiddleware() so auth() is detected in layout
 export default clerkMiddleware(

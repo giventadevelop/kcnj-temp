@@ -2,6 +2,7 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 import { NextRequest, NextResponse } from 'next/server';
+import { guestCheckoutBlocked } from '@/lib/site-features/siteFlags';
 import { createStripeCheckoutSession } from '@/lib/stripe/checkout';
 import { auth } from '@clerk/nextjs/server';
 import { getAppUrlFromRequestHeaders } from '@/lib/env';
@@ -49,6 +50,10 @@ async function priceCartFromBackend(
 }
 
 export async function POST(req: NextRequest) {
+  // Guest checkout is a per-tenant switch (tenant_settings.guest_checkout_enabled, super admin only).
+  if (await guestCheckoutBlocked()) {
+    return new NextResponse('Please sign in to buy tickets.', { status: 401 });
+  }
   try {
     const body = await req.json();
     const { cart, discountCodeId, eventId, email, phone } = body;

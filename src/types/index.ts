@@ -740,6 +740,9 @@ export interface TenantSettingsDTO {
   showExecutiveCommitteeSectionInHomePage?: boolean;
   showSponsorsSectionInHomePage?: boolean;
   isMembershipSubscriptionEnabled?: boolean;
+  /** Super admin switches (hub admin Tenant Settings). Missing while the backend has no columns yet. */
+  facilityRentalsEnabled?: boolean | null;
+  guestCheckoutEnabled?: boolean | null;
   homepageCacheVersion?: number;
   /** @deprecated v2.0 — canonical source is tenant_organization.description */
   description?: string;

@@ -38,8 +38,9 @@ const navItemCatalog = [
     dropdown: [
       { name: 'Polls', href: '/polls' },
       { name: 'Focus Groups', href: '/focus-groups' },
-      // Facility Rentals (@adwiise/site-features/facility-rentals): opt in with NEXT_PUBLIC_FACILITY_RENTALS_ENABLED=true
-      ...(process.env.NEXT_PUBLIC_FACILITY_RENTALS_ENABLED === 'true' ? [{ name: 'Facility Rentals', href: '/facilities', requiresAuth: false }] : []),
+      // Facility Rentals (@adwiise/site-features/facility-rentals): shown only when the super admin switch
+      // tenant_settings.facility_rentals_enabled is on (see shouldShowNavSubItem).
+      { name: 'Facility Rentals', href: '/facilities', requiresAuth: false },
       { name: 'Profile', href: '/profile', requiresAuth: true },
       { name: 'Members', href: '/member-portal', requiresAuth: true },
       { name: 'Membership', href: '/sign-up' },
@@ -317,15 +318,21 @@ function shouldShowNavSubItem(
   subItem: NavSubItem,
   mounted: boolean,
   userId: string | null | undefined,
-  settings: { isMembershipSubscriptionEnabled?: boolean } | null
+  settings: { isMembershipSubscriptionEnabled?: boolean; facilityRentalsEnabled?: boolean | null } | null
 ): boolean {
   if (!mounted) {
     if (subItem.requiresAuth) return false;
     if (subItem.href === '/membership') return false;
+    if (subItem.href === '/facilities') return false;
     return true;
   }
   if (subItem.requiresAuth && !userId) return false;
   if (subItem.href === '/membership' && !settings?.isMembershipSubscriptionEnabled) return false;
+  if (subItem.href === '/facilities') {
+    // Super admin switch on tenant_settings; the env var is only a fallback for an older backend.
+    const enabled = settings?.facilityRentalsEnabled;
+    return typeof enabled === 'boolean' ? enabled : process.env.NEXT_PUBLIC_FACILITY_RENTALS_ENABLED === 'true';
+  }
   return true;
 }
 
