@@ -27,12 +27,16 @@ import { buildClerkProfileInsert, decideClerkProfileIdentity } from "@/lib/clerk
 import { getSharedAdsensePublisherIdForMeta } from "@/lib/adsense/sharedPublisherId";
 
 /** Default tab / SEO titles; pages may override. BrowserTabTitle fills unique titles per route. */
+const KCNJ_DESC = 'Event management, ticketing, membership, and community website for KCNJ.';
+const KCNJ_OG_IMAGE = '/images/KCNJ/logo_latest-transparent.png';
+
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'https://www.kcnj-temp.com'),
   title: {
     default: 'Home | KCNJ',
     template: '%s | KCNJ',
   },
-  description: 'Event management, ticketing, membership, and community website for KCNJ.',
+  description: KCNJ_DESC,
   applicationName: 'KCNJ',
   icons: {
     icon: [
@@ -41,6 +45,19 @@ export const metadata: Metadata = {
       { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
     ],
     apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
+  openGraph: {
+    type: 'website',
+    siteName: 'KCNJ',
+    title: 'Home | KCNJ',
+    description: KCNJ_DESC,
+    images: [{ url: KCNJ_OG_IMAGE, alt: 'KCNJ logo' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Home | KCNJ',
+    description: KCNJ_DESC,
+    images: [KCNJ_OG_IMAGE],
   },
 };
 
