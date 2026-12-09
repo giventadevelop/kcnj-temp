@@ -187,6 +187,7 @@ const nextConfig = {
 
   // Enable experimental features if needed
   experimental: {
+    agentUpgrade: 'security',
     // Allow large multipart bodies (e.g. multi-file media upload) so middleware does not truncate at 10MB
     proxyClientMaxBodySize: '100mb',
     serverActions: {
