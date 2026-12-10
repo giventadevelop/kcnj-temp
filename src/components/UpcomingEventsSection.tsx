@@ -1,5 +1,6 @@
 'use client';
 
+import { eventPath } from '@adwiise/site-features/events';
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { HomeSectionRail } from '@/components/HomeSectionRail';
 import { HomeSectionTitle } from '@/components/HomeSectionTitle';
@@ -156,7 +157,7 @@ function ModernistUpcomingEventCard({
 
         <div className="mh-event-card-actions">
           <Link
-            href={`/events/${event.id}`}
+            href={eventPath(event)}
             className="mh-btn mh-btn-details"
             title="See Event Details"
             aria-label="See Event Details"
@@ -436,7 +437,7 @@ function UpcomingEventGlassCard({
 
             <div className="mt-auto flex flex-col gap-3 pt-4 sm:flex-row sm:items-center sm:justify-between">
               <Link
-                href={`/events/${event.id}`}
+                href={eventPath(event)}
                 onClick={(e) => e.stopPropagation()}
                 className="flex h-14 flex-shrink-0 items-center justify-center gap-3 self-start rounded-xl bg-green-100 px-6 transition-all duration-300 hover:scale-105 hover:bg-green-200"
                 title="See Event Details"
@@ -450,7 +451,7 @@ function UpcomingEventGlassCard({
                     <CopyFieldButton value={event.location} label="address" />
                     {event.id != null && (
                       <ShareButton
-                        url={`/events/${event.id}`}
+                        url={eventPath(event)}
                         title={event.title || 'Event'}
                         text={event.title || 'Event'}
                         />

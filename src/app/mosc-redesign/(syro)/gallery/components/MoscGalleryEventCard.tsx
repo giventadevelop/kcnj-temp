@@ -1,5 +1,6 @@
 'use client';
 
+import { eventPath } from '@adwiise/site-features/events';
 import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -115,7 +116,7 @@ export function MoscGalleryEventCard({ eventWithMedia, gradientIndex = 0 }: Mosc
             </button>
 
             <Link
-              href={`/events/${event.id}`}
+              href={eventPath(event)}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border-2 border-syro-table-border text-sm font-syro-primary font-semibold text-syro-blue hover:bg-syro-bg-gray/50 transition-colors duration-300"
               title="Event Details"
               aria-label="Event Details"

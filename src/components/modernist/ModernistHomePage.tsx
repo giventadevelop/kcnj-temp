@@ -1,5 +1,6 @@
 'use client';
 
+import { eventPath } from '@adwiise/site-features/events';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import type { EventDetailsDTO, EventSponsorsDTO, ExecutiveCommitteeTeamMemberDTO } from '@/types';
@@ -73,7 +74,7 @@ function admissionLabel(event: EventDetailsDTO): string {
 }
 
 function eventHref(event: EventDetailsDTO): string {
-  return event.id ? `/events/${event.id}` : '/events';
+  return eventPath(event);
 }
 
 function isTicketedAdmission(event: EventDetailsDTO): boolean {
@@ -572,7 +573,7 @@ function FeaturedEventsModernist({ items }: { items: FeaturedEventWithMedia[] })
                       <CopyFieldButton value={event.location} label="address" />
                       {event.id != null && (
                         <ShareButton
-                          url={`/events/${event.id}`}
+                          url={eventPath(event)}
                           title={event.title || 'Event'}
                           text={event.title || 'Event'}
                           />
@@ -722,7 +723,7 @@ function LiveEventsModernist({ items }: { items: FeaturedEventWithMedia[] }) {
                       <CopyFieldButton value={event.location} label="address" />
                       {event.id != null && (
                         <ShareButton
-                          url={`/events/${event.id}`}
+                          url={eventPath(event)}
                           title={event.title || 'Event'}
                           text={event.title || 'Event'}
                           />

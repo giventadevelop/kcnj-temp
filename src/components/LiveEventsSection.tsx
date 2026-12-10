@@ -1,5 +1,6 @@
 'use client';
 
+import { eventPath } from '@adwiise/site-features/events';
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -140,7 +141,7 @@ const LiveEventsSection: React.FC = () => {
                             />
                             {liveEvent.event.id != null && (
                               <ShareButton
-                                url={`/events/${liveEvent.event.id}`}
+                                url={eventPath(liveEvent.event)}
                                 title={liveEvent.event.title || 'Event'}
                                 text={liveEvent.event.title || 'Event'}
                               />
@@ -154,7 +155,7 @@ const LiveEventsSection: React.FC = () => {
                     {/* Action Buttons - compact */}
                     <div className="relative z-10 pt-2 flex flex-col sm:flex-row gap-2 flex-shrink-0">
                       <Link
-                        href={`/events/${liveEvent.event.id}`}
+                        href={eventPath(liveEvent.event)}
                         className="flex-1 flex-shrink-0 h-9 rounded-lg bg-green-100 hover:bg-green-200 flex items-center justify-center gap-2 transition-all duration-300 hover:scale-105 min-w-0"
                         title="View Event Details"
                         aria-label="View Event Details"
