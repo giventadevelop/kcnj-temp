@@ -1,5 +1,6 @@
 'use client';
 
+import { eventPath } from '@adwiise/site-features/events';
 import React, { useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -42,7 +43,7 @@ const FeaturedEventBannerSection: React.FC = () => {
     <section className="featured-event-banner-section w-full">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
         <div className="relative w-full h-auto rounded-2xl overflow-hidden bg-transparent">
-          <Link href={`/events/${event.id}`} className="block relative w-full h-auto">
+          <Link href={eventPath(event)} className="block relative w-full h-auto">
             <Image
               src={imageUrl}
               alt={event.title}

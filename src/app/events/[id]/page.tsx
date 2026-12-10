@@ -1,4 +1,6 @@
 "use client";
+import { eventPath } from '@adwiise/site-features/events';
+import { useResolvedEventId } from '@adwiise/site-features/events';
 import { useEffect, useLayoutEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Image from "next/image";
@@ -129,7 +131,7 @@ function createPlaceholderAvatar(name: string, size: number = 64): string {
 
 export default function EventDetailsPage() {
   const params = useParams();
-  const eventId = params?.id;
+  const eventId = useResolvedEventId(params?.id as string | string[] | undefined);
   const [event, setEvent] = useState<EventDetailsDTO | null>(null);
   const [media, setMedia] = useState<EventMediaDTO[]>([]);
   const [featuredPerformers, setFeaturedPerformers] = useState<EventFeaturedPerformersDTO[]>([]);
@@ -747,7 +749,7 @@ export default function EventDetailsPage() {
                       </a>
                       {event.id != null && (
                         <ShareButton
-                          url={`/events/${event.id}`}
+                          url={eventPath(event)}
                           title={event.title || 'Event'}
                           text={event.title || 'Event'}
                         />
@@ -759,7 +761,7 @@ export default function EventDetailsPage() {
                   <div className="mh-event-detail-meta-item">
                     <div className="mh-event-card-loc-tools">
                       <ShareButton
-                        url={`/events/${event.id}`}
+                        url={eventPath(event)}
                         title={event.title || 'Event'}
                         text={event.title || 'Event'}
                       />

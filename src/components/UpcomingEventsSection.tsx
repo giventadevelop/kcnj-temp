@@ -1,5 +1,6 @@
 'use client';
 
+import { eventPath } from '@adwiise/site-features/events';
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { HomeSectionRail } from '@/components/HomeSectionRail';
 import { HomeSectionTitle } from '@/components/HomeSectionTitle';
@@ -18,6 +19,8 @@ import { getTenantId } from '@/lib/env';
 import { useDeferredFetch } from '@/hooks/usePageReady';
 import { useSilentListingRefresh } from '@/hooks/useSilentListingRefresh';
 import { getHomepageCacheKey } from '@/lib/homepageCacheKeys';
+import { normalizeEventMediasList } from '@/lib/homepage/homepageApiNormalize';
+import { mediaImageUrl } from '@/lib/homepage/featuredEvents';
 import { CopyFieldButton } from '@/components/CopyFieldButton';
 import { ShareButton } from '@/components/ShareButton';
 
@@ -156,7 +159,7 @@ function ModernistUpcomingEventCard({
 
         <div className="mh-event-card-actions">
           <Link
-            href={`/events/${event.id}`}
+            href={eventPath(event)}
             className="mh-btn mh-btn-details"
             title="See Event Details"
             aria-label="See Event Details"
@@ -224,6 +227,44 @@ function ModernistUpcomingEventCard({
       </div>
     </article>
   );
+}
+
+/**
+ * Same preference order as Featured Events: homepage hero → featured image →
+ * hero → flyer → any displayable media URL (presign-aware).
+ * Do not pass tenantId.equals — the proxy injects it.
+ */
+async function resolveUpcomingEventThumbnail(eventId: number | string): Promise<string | undefined> {
+  const queries = [
+    `eventId.equals=${eventId}&isHomePageHeroImage.equals=true&size=5`,
+    `eventId.equals=${eventId}&isFeaturedEventImage.equals=true&size=5`,
+    `eventId.equals=${eventId}&isHeroImage.equals=true&size=5`,
+    `eventId.equals=${eventId}&eventFlyer.equals=true&size=5`,
+    `eventId.equals=${eventId}&size=20`,
+  ];
+
+  for (const query of queries) {
+    try {
+      const res = await fetch(`/api/proxy/event-medias?${query}`, { cache: 'no-store' });
+      if (!res.ok) continue;
+      const rows = normalizeEventMediasList(await res.json());
+      for (const row of rows) {
+        const url = mediaImageUrl(row);
+        if (url) return url;
+      }
+    } catch {
+      /* try next query */
+    }
+  }
+  return undefined;
+}
+
+function cachedEventsMissingThumbnails(data: unknown): boolean {
+  if (!Array.isArray(data) || data.length === 0) return false;
+  return data.some((event) => {
+    const url = (event as EventWithMedia)?.thumbnailUrl;
+    return !url || typeof url !== 'string' || !url.trim();
+  });
 }
 
 // Component to handle event image loading errors and hide container when image fails
@@ -436,7 +477,7 @@ function UpcomingEventGlassCard({
 
             <div className="mt-auto flex flex-col gap-3 pt-4 sm:flex-row sm:items-center sm:justify-between">
               <Link
-                href={`/events/${event.id}`}
+                href={eventPath(event)}
                 onClick={(e) => e.stopPropagation()}
                 className="flex h-14 flex-shrink-0 items-center justify-center gap-3 self-start rounded-xl bg-green-100 px-6 transition-all duration-300 hover:scale-105 hover:bg-green-200"
                 title="See Event Details"
@@ -450,7 +491,7 @@ function UpcomingEventGlassCard({
                     <CopyFieldButton value={event.location} label="address" />
                     {event.id != null && (
                       <ShareButton
-                        url={`/events/${event.id}`}
+                        url={eventPath(event)}
                         title={event.title || 'Event'}
                         text={event.title || 'Event'}
                         />
@@ -567,7 +608,7 @@ const UpcomingEventsSection: React.FC<{
   const shouldFetch = useDeferredFetch(300);
 
   // Bump version when event hero media is reseeded so cards pick up new image URLs
-  const CACHE_KEY = getHomepageCacheKey('homepage_events_cache', 6);
+  const CACHE_KEY = getHomepageCacheKey('homepage_events_cache', 7);
   const CACHE_DURATION = 5 * 60 * 1000; // 5 minutes
   const [listingRefreshNonce, setListingRefreshNonce] = useState(0);
   const hasCompletedInitialLoadRef = useRef(false);
@@ -594,6 +635,11 @@ const UpcomingEventsSection: React.FC<{
       if (cachedData) {
         const { data, timestamp, isUpcoming } = JSON.parse(cachedData);
         if (Date.now() - timestamp < CACHE_DURATION) {
+          // Stale cards cached before media flags were set — force a refetch
+          if (cachedEventsMissingThumbnails(data)) {
+            sessionStorage.removeItem(CACHE_KEY);
+            return;
+          }
           if (!fallbackToPast && isUpcoming === false) {
             setEvents([]);
             setIsUpcomingEvents(true);
@@ -638,17 +684,20 @@ const UpcomingEventsSection: React.FC<{
           if (cachedData) {
             const { data, timestamp, isUpcoming } = JSON.parse(cachedData);
             if (Date.now() - timestamp < CACHE_DURATION) {
-              if (!fallbackToPast && isUpcoming === false) {
+              if (cachedEventsMissingThumbnails(data)) {
+                sessionStorage.removeItem(CACHE_KEY);
+              } else if (!fallbackToPast && isUpcoming === false) {
                 setEvents([]);
                 setIsUpcomingEvents(true);
                 setLoading(false);
                 return;
+              } else {
+                console.log('✅ Using cached events data');
+                setEvents(data);
+                setIsUpcomingEvents(isUpcoming);
+                setLoading(false);
+                return;
               }
-              console.log('✅ Using cached events data');
-              setEvents(data);
-              setIsUpcomingEvents(isUpcoming);
-              setLoading(false);
-              return;
             }
           }
         } catch (error) {
@@ -765,20 +814,10 @@ const UpcomingEventsSection: React.FC<{
           const eventsWithMedia = await Promise.all(
             limitedEvents.map(async (event: EventDetailsDTO) => {
               try {
-                // First try to find homepage hero image (tenant-scoped)
-                let mediaRes = await fetch(`/api/proxy/event-medias?tenantId.equals=${encodeURIComponent(tenantId)}&eventId.equals=${event.id}&isHomePageHeroImage.equals=true`, { cache: 'no-store' });
-                let mediaData = await mediaRes.json();
-
-                // If no homepage hero image found, try regular hero image
-                if (!mediaData || mediaData.length === 0) {
-                  mediaRes = await fetch(`/api/proxy/event-medias?tenantId.equals=${encodeURIComponent(tenantId)}&eventId.equals=${event.id}&isHeroImage.equals=true`, { cache: 'no-store' });
-                  mediaData = await mediaRes.json();
-                }
-
-                if (mediaData && mediaData.length > 0) {
-                  return { ...event, thumbnailUrl: mediaData[0].fileUrl };
-                }
-                return { ...event, thumbnailUrl: undefined };
+                const thumbnailUrl = event.id != null
+                  ? await resolveUpcomingEventThumbnail(event.id)
+                  : undefined;
+                return { ...event, thumbnailUrl };
               } catch {
                 return { ...event, thumbnailUrl: undefined };
               }
@@ -902,20 +941,10 @@ const UpcomingEventsSection: React.FC<{
           const eventsWithMedia = await Promise.all(
             limitedPastEvents.map(async (event: EventDetailsDTO) => {
               try {
-                // First try to find homepage hero image (tenant-scoped)
-                let mediaRes = await fetch(`/api/proxy/event-medias?tenantId.equals=${encodeURIComponent(tenantId)}&eventId.equals=${event.id}&isHomePageHeroImage.equals=true`, { cache: 'no-store' });
-                let mediaData = await mediaRes.json();
-
-                // If no homepage hero image found, try regular hero image
-                if (!mediaData || mediaData.length === 0) {
-                  mediaRes = await fetch(`/api/proxy/event-medias?tenantId.equals=${encodeURIComponent(tenantId)}&eventId.equals=${event.id}&isHeroImage.equals=true`, { cache: 'no-store' });
-                  mediaData = await mediaRes.json();
-                }
-
-                if (mediaData && mediaData.length > 0) {
-                  return { ...event, thumbnailUrl: mediaData[0].fileUrl };
-                }
-                return { ...event, thumbnailUrl: undefined };
+                const thumbnailUrl = event.id != null
+                  ? await resolveUpcomingEventThumbnail(event.id)
+                  : undefined;
+                return { ...event, thumbnailUrl };
               } catch {
                 return { ...event, thumbnailUrl: undefined };
               }

@@ -1,5 +1,6 @@
 'use client';
 
+import { eventPath } from '@adwiise/site-features/events';
 import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -112,7 +113,7 @@ export function GalleryEventCard({ eventWithMedia }: GalleryEventCardProps) {
             </button>
 
             <Link
-              href={`/events/${event.id}`}
+              href={eventPath(event)}
               className="mh-btn mh-btn-register"
               title="Event Details"
               aria-label="Event Details"

@@ -1,4 +1,5 @@
 "use client";
+import { eventPath } from '@adwiise/site-features/events';
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useSilentListingRefresh } from '@/hooks/useSilentListingRefresh';
 import Image from "next/image";
@@ -705,7 +706,7 @@ export default function EventsPage() {
                             </a>
                             {event.id != null && (
                               <ShareButton
-                                url={`/events/${event.id}`}
+                                url={eventPath(event)}
                                 title={event.title || 'Event'}
                                 text={event.title || 'Event'}
                               />
@@ -717,7 +718,7 @@ export default function EventsPage() {
                     {!event.location && event.id != null && (
                       <div className="mh-event-card-loc-tools" style={{ marginTop: '0.5rem' }}>
                         <ShareButton
-                          url={`/events/${event.id}`}
+                          url={eventPath(event)}
                           title={event.title || 'Event'}
                           text={event.title || 'Event'}
                         />
@@ -776,7 +777,7 @@ export default function EventsPage() {
                       )}
 
                       <Link
-                        href={`/events/${event.id}`}
+                        href={eventPath(event)}
                         className="mh-btn mh-btn-details"
                         title="See Event Details"
                         aria-label="See Event Details"

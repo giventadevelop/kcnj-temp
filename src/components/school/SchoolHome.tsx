@@ -1,3 +1,4 @@
+import { eventPath } from '@adwiise/site-features/events';
 import Link from 'next/link';
 import SchoolNav from '@/components/school/SchoolNav';
 import { fetchSchoolHome } from '@/lib/school/schoolPublic';
@@ -51,7 +52,7 @@ export default async function SchoolHome() {
         <h2 className="font-heading text-2xl mb-4">Upcoming events</h2>
         <div className="grid gap-3">
           {data.events.map((event) => (
-            <Link key={event.id} href={`/events/${event.id}`} className="bg-white rounded-xl p-4 shadow-sm">
+            <Link key={event.id} href={eventPath(event)} className="bg-white rounded-xl p-4 shadow-sm">
               <p className="font-semibold">{event.title}</p>
               {event.startDate && <p className="text-sm text-gray-600">{event.startDate}</p>}
             </Link>
