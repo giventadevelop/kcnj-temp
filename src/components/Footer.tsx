@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { PlatformCredit } from '@adwiise/site-features/platform-credit';
 import Link from "next/link";
 import { ArrowUp, Mail, Phone, MapPin } from "lucide-react";
 import React, { useEffect, useState } from "react";
@@ -347,28 +348,10 @@ const Footer = () => {
                 Kerala Center of New Jersey
               </span>
             </p>
-            <p className="text-gray-500 font-inter text-[11px] md:text-xs text-center">
-              Powered by{' '}
-              <a
-                href="https://www.giventa.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-400 hover:text-gray-200 underline-offset-2 hover:underline"
-              >
-                Giventa Inc., USA
-              </a>
-              .
-            </p>
-            <p className="text-gray-500 font-inter text-[11px] md:text-xs text-center">
-              <a
-                href="https://www.giventa.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-400 hover:text-gray-200 underline-offset-2 hover:underline"
-              >
-                www.giventa.com
-              </a>
-            </p>
+            <PlatformCredit
+              variant="onDark"
+              align="center"
+            />
             <nav aria-label="Legal" className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
               <Link href="/privacy" className="text-gray-400 hover:text-gray-200 font-inter text-[11px] md:text-xs underline-offset-2 hover:underline">
                 Privacy Policy

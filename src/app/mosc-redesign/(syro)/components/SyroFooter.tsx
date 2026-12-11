@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { PlatformCredit } from '@adwiise/site-features/platform-credit';
 import Link from 'next/link';
 import { useTenantSettings } from '@/components/TenantSettingsProvider';
 import { InstagramIcon } from '@/components/icons/InstagramIcon';
@@ -294,11 +295,11 @@ export default function SyroFooter() {
           <div className="col-lg-8 footer-section-2 made-by pe-5">
             <ul className="d-none d-lg-block list-unstyled">
               <li className="float-end">
-                <p className="text-white mb-0">Giventa Inc. USA</p>
+                <div className="float-end"><PlatformCredit variant="onDark" align="start" className="items-end text-right [&>*]:items-end" /></div>
               </li>
             </ul>
             <div className="footer-bottom">
-              <p className="text-white text-center mb-2 d-block d-lg-none">Giventa Inc. USA</p>
+              <div className="d-block d-lg-none mb-2"><PlatformCredit variant="onDark" align="center" /></div>
               <p className="text-white text-center mb-2 d-block d-lg-none">
                 © {currentYear()} The Malankara Orthodox Church.
                 <span className="block mt-1">All rights reserved.</span>

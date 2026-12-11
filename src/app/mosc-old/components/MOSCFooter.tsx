@@ -1,4 +1,5 @@
 import React from 'react';
+import { PlatformCredit } from '@adwiise/site-features/platform-credit';
 import Link from 'next/link';
 import Icon from './ui/Icon';
 import AppImage from './AppImage';
@@ -113,9 +114,7 @@ const MOSCFooter = () => {
             <div className="text-sm text-muted-foreground">
               © {currentYear} The Malankara Orthodox Church. All rights reserved.
             </div>
-            <div className="text-sm text-muted-foreground">
-              Giventa Inc. USA
-            </div>
+            <PlatformCredit variant="onLight" align="start" />
           </div>
         </div>
       </div>
