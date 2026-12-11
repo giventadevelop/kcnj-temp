@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import { PlatformCredit } from '@adwiise/site-features/platform-credit';
 import Link from 'next/link';
 import { useState } from 'react';
 import { useTenantSettings } from '@/components/TenantSettingsProvider';
@@ -275,27 +276,10 @@ export default function MoscRedesignFooter() {
             <p className="text-warmGray-dark/80 text-xs text-center">
               © {new Date().getFullYear()} Malankara Orthodox Syrian Church. All rights reserved.
             </p>
-            <p className="text-warmGray-dark/65 text-[11px] text-center">
-              Powered by{' '}
-              <a
-                href="https://www.giventa.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-burgundy-dark/90 hover:text-warmGold transition-colors underline-offset-2 hover:underline"
-              >
-                Giventa Inc., USA
-              </a>
-            </p>
-            <p className="text-warmGray-dark/65 text-[11px] text-center">
-              <a
-                href="https://www.giventa.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-burgundy-dark/90 hover:text-warmGold transition-colors underline-offset-2 hover:underline"
-              >
-                www.giventa.com
-              </a>
-            </p>
+            <PlatformCredit
+              variant="onLight"
+              align="center"
+            />
             <div className="flex flex-wrap justify-center gap-3 text-xs pt-1">
               <Link href="/mosc-redesign/privacy-policy" className="text-warmGray-dark/85 hover:text-burgundy-dark transition-colors">
                 Privacy Policy
