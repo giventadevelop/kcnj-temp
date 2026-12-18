@@ -1163,7 +1163,7 @@ export default function Header({ hideMenuItems = false, variant = 'charity', isT
             </div>
 
             {/* Right — auth, search, mobile menu (dedicated grid column — never overlaps nav) */}
-            <div className="header-auth-cluster flex shrink-0 flex-nowrap items-center justify-end gap-1.5 sm:gap-2 lg:gap-2.5">
+            <div className="header-auth-cluster flex shrink-0 flex-nowrap items-center justify-end gap-1.5 sm:gap-2 lg:gap-2.5 ml-auto">
               <div className="header-auth-actions hidden lg:flex shrink-0 flex-nowrap items-center gap-1.5 xl:gap-2">
                 {!userId ? (
                   <>
@@ -1289,12 +1289,12 @@ export default function Header({ hideMenuItems = false, variant = 'charity', isT
               >
                 {!isMobileMenuOpen ? (
                   <>
-                    <div className="header-hamburger-line"></div>
-                    <div className="header-hamburger-line"></div>
-                    <div className="header-hamburger-line"></div>
+                    <span className="header-hamburger-line" aria-hidden="true" />
+                    <span className="header-hamburger-line" aria-hidden="true" />
+                    <span className="header-hamburger-line" aria-hidden="true" />
                   </>
                 ) : (
-                  <X size={18} className="text-[var(--header-text-secondary)]" />
+                  <X size={18} className="header-hamburger-close-icon text-[var(--header-text-secondary)]" aria-hidden="true" />
                 )}
               </button>
             </div>
